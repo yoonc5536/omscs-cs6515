@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M0 — Top 8 Cross-Cutting Concepts</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M0 — Top 8 Cross-Cutting Concepts</h1>
+<div class="prio"><b>M0 · Study first, every day</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<p class="sub">These 8 concepts appear across many practice problems — learning one pays off in several questions. Study this sheet first, then go through the category sheets in the order above. On select-all questions, go option by option and ask “could this one <i>also</i> be true?” — stopping after finding <i>some</i> true options is the classic trap.</p>
+<div class="concept"><h3><span class="rank">P0-1</span> Reduction direction — hardness flows →, membership flows ←</h3><p><b>Definition:</b> A → B (a polynomial-time reduction) means B is at least as hard as A. If B is easy, A is easy (membership flows backwards: B ∈ NP ⇒ A ∈ NP; B ∈ P ⇒ A ∈ P). If A is hard, B is hard (hardness flows forwards: A NP-hard ⇒ B NP-hard).</p><p><b>Test:</b> Test: “I know B is easy. What do I know about A?” — A is easy. “I know A is hard. What do I know about B?” — B is hard. Any other conclusion from one arrow is a trap.</p><p><b>Trap:</b> Trap: concluding A is hard because B is hard, or A is easy because B is easy. Both reverse the arrow. (Q21, Q36.)</p><p><b>Practice problems:</b> Q5, Q6, Q16, Q21, Q36, Q43, Q44, Q47</p></div>
+<div class="concept"><h3><span class="rank">P0-2</span> “Known / not known” + P = NP conditional reasoning</h3><p><b>Definition:</b> “Known” means proven. P vs NP is open, so no statement that would settle it can be “known”. A statement can be true without being known to be true — and a practice question tests exactly that distinction.</p><p><b>Test:</b> Test: before marking a statement “known”, ask “would proving this settle P vs NP?” If yes, it is not known.</p><p><b>Trap:</b> Trap: “shortest path is in P, so it is known not to be NP-hard.” Wrong — that needs a proof of P ≠ NP (Q46).</p><p><b>Practice problems:</b> Q4, Q17, Q19, Q21, Q33, Q44, Q46</p></div>
+<div class="concept"><h3><span class="rank">P0-3</span> P ⊆ NP — in P implies in NP</h3><p><b>Definition:</b> A polynomial-time algorithm is itself a polynomial-time verifier (just run the algorithm and check the output). So every problem in P is in NP — one line that settles many options.</p><p><b>Test:</b> Test: whenever an option says “X ∈ P”, immediately add “hence X ∈ NP” to your facts.</p><p><b>Trap:</b> Trap: treating “in P” and “in NP” as unrelated, or thinking NP-complete problems might be in P without consequence (Q6: A NP-complete → MST would give P = NP).</p><p><b>Practice problems:</b> Q6, Q17, Q33, Q44, Q46, Q47</p></div>
+<div class="concept"><h3><span class="rank">P1-1</span> DFS pre/post intervals + SCC condensation + topological order</h3><p><b>Definition:</b> In DFS, u is an ancestor of v iff v&#x27;s interval [pre, post] lies inside u&#x27;s. A back edge goes to an ancestor ⇔ its endpoints lie on a directed cycle. Contracting each SCC gives a DAG; an acyclic digraph has only singleton SCCs.</p><p><b>Test:</b> Test: draw the intervals. Nesting = ancestor; overlapping-but-not-nested = cross edge. One picture answers Q31, Q34 and the source/sink questions.</p><p><b>Trap:</b> Trap: “tree edge ⇒ pre(u)+1 = pre(v)” (false — the second child); “one back edge ⇒ one cycle” (false — many cycles can share it).</p><p><b>Practice problems:</b> Q2, Q11, Q28, Q29, Q31, Q34, Q37</p></div>
+<div class="concept"><h3><span class="rank">P1-2</span> DP table design — subproblem → recurrence → base → return</h3><p><b>Definition:</b> Every DP solution is four steps: define the subproblem, write the recurrence, fix the base cases, choose the return value. The number of distinct subproblems (not the number of recursive calls) sets the table size.</p><p><b>Test:</b> Test: for any DP question, first ask “what is T[…] indexed by, and how many distinct values are there?”</p><p><b>Trap:</b> Trap: counting recursive calls instead of distinct subproblems (Q25: fib has n+1 subproblems, exponentially many calls).</p><p><b>Practice problems:</b> Q13, Q20, Q22, Q25, Q27, Q35</p></div>
+<div class="concept"><h3><span class="rank">P1-3</span> Recurrences / Master Theorem + recurrence tree</h3><p><b>Definition:</b> T(n) = aT(n/b) + f(n): compare f(n) with n^(log_b a). Smaller → Θ(n^log_b a); equal → Θ(n^log_b a · log n); larger (with regularity) → Θ(f(n)). A recurrence tree makes the level sizes visible: level k has a^k subproblems of size n/b^k.</p><p><b>Test:</b> Test: compute log_b a first, then compare with the degree of f. Never guess the case from a or b alone.</p><p><b>Trap:</b> Trap: Q10&#x27;s combine work is 2√n, not 2n — read the recurrence from the problem, not from memory.</p><p><b>Practice problems:</b> Q1, Q10, Q26</p></div>
+<div class="concept"><h3><span class="rank">P1-4</span> Counting formulas — m = n − |C|, cyclomatic number, clique ≤ degree + 1</h3><p><b>Definition:</b> Forest: m = n − |C|. Cyclomatic number m − n + 1 counts independent cycles. A clique containing a vertex of degree d has at most d + 1 vertices. A good pivot p has |A &lt; p| ≤ 3n/4 and |A &gt; p| ≤ 3n/4.</p><p><b>Test:</b> Test: when a question asks for a number, check whether a one-line formula gives it before doing any case analysis.</p><p><b>Trap:</b> Trap: forgetting that the formulas need their hypotheses (forest ⇒ acyclic; clique bound needs the degree bound).</p><p><b>Practice problems:</b> Q2, Q11, Q23, Q33, Q40, Q51</p></div>
+<div class="concept"><h3><span class="rank">P2-1</span> Polynomial in the input size — log k vs k, pseudo-polynomial</h3><p><b>Definition:</b> An integer k written in binary occupies log k bits. So k itself is exponential in the input size, and O(n·k) is pseudo-polynomial, not polynomial. |E|^log₂k = k^log₂|E| is exponential in log k — not polynomial either.</p><p><b>Test:</b> Test: whenever you see k (or K, or a value) in a running time, ask “how many bits is k?” before judging polynomiality.</p><p><b>Trap:</b> Trap: Q14&#x27;s 4th option looks like O(|E| log²k) in fragmented text — it is O(|E|^log₂k). Read exponents from the MathML, not from the text layer.</p><p><b>Practice problems:</b> Q13, Q14, Q32</p></div>
+<hr><p class="sub">Built from the Fall 2026 CS 6515 practice cumulative final (Weeks 1–14). Personal study notes, not affiliated with Georgia Tech.</p>
+</body></html>
