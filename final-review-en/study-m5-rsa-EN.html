@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M5 — 5. Number Theory &amp; RSA</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M5 — 5. Number Theory &amp; RSA</h1>
+<div class="prio"><b>M5 · Priority 7 — 1 week of lectures (W9)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<p class="sub">Week 9 · RA1–RA2 · modular inverses, Fermat, RSA signing vs encryption · Practice questions: Q12, Q39, Q45, Q48</p>
+<h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — Modular arithmetic, gcd, prime vs composite, and the idea of a public / private key pair. To understand RSA&#x27;s “layers” you must first know the difference between encryption and signing.</div>
+<h2>1. Core concepts</h2><ul>
+<li><b>Inverse exists iff gcd(a, m) = 1</b> — Mod 15, only 2 and 4 have inverses (Q12).</li>
+<li><b>Fermat&#x27;s little theorem</b> — 41 is prime and 9 is not a multiple of 41, so 9⁴⁰ ≡ 1 (mod 41) (Q39).</li>
+<li><b>Fermat test false positives</b> — Carmichael numbers (e.g. 561) pass the test. “Passed” means “probably prime”, not “prime” (Q45).</li>
+<li><b>RSA layer structure (the Q48 point)</b> — Public-key encryption = confidentiality; private-key encryption = signing (no confidentiality). Who can decrypt is decided by “who holds the key to the innermost layer” — only Bob, not Charlie or Eve. Put this on the first page of the sheet.</li>
+</ul>
+<h2>2. Mini example</h2><div class="concept"><h3>Mini example — signing is not encryption</h3><p>Alice encrypts a message with her private key. Anyone with her public key can decrypt it — so there is no confidentiality at all. What it does prove is authorship: only Alice holds her private key. That is signing, and it is the option missed in Q48.</p></div>
+<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<tr><td>Q12</td><td>gcd and Bézout; composite modulus 15 = 3·5.</td></tr>
+<tr><td>Q39</td><td>Fermat&#x27;s little theorem conditions (prime modulus, base not a multiple); exponent reduction mod (p−1).</td></tr>
+<tr><td>Q45</td><td>Carmichael numbers; pseudoprime; the Fermat test is one-sided (a composite can pass, a prime never fails).</td></tr>
+<tr><td>Q48</td><td>RSA key roles; order of encryption layers (outermost undone first); signing vs encryption; who holds which private key.</td></tr>
+</table>
+<h2>Self-check (click to reveal)</h2>
+<details><summary>What is the inverse of 4 modulo 15?</summary><p>4, since 4·4 = 16 ≡ 1 (mod 15).</p></details>
+<details><summary>What is 9⁴⁰ mod 41?</summary><p>1, by Fermat&#x27;s little theorem (41 is prime).</p></details>
+<details><summary>Who can read a message encrypted with Alice&#x27;s private key?</summary><p>Anyone with Alice&#x27;s public key — so it gives no confidentiality; it is a signature.</p></details>
+<hr><p class="sub">Built from the Fall 2026 CS 6515 practice cumulative final (Weeks 1–14). Personal study notes, not affiliated with Georgia Tech.</p>
+</body></html>
