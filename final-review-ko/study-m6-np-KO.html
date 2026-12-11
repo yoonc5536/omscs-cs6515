@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M6 — 6. NP, Reductions, P vs NP &amp; Undecidability</h1>
-<div class="prio"><b>M6 · 1순위 — 강의 2주 (W10, 12)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<div class="prio"><b>M6 · 1순위 — 강의 2주 (W10, 12)</b></div><p class="sub"><b>문제 전문 + 정답 포함.</b> 본고사는 2026년 12월 7일에 마감됐다. 정답은 Canvas 키가 아니라 내 독립 풀이이다 — practice quiz에는 정답이 표시되지 않는다. 교수진의 키와 다르면 알려달라.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
 <p class="sub">Weeks 10, 12 · NP1–NP5 · Practice 문제: Q4, Q5, Q6, Q16, Q19, Q21, Q24, Q33, Q36, Q43, Q44, Q46</p>
 <h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: 판정 문제(decision problem), verifier / certificate, polynomial 시간, reduction의 정의(A → B가 무슨 뜻인지). 이 네 가지가 없으면 NP의 어떤 명제도 판정할 수 없다.</div>
 <h2>1. 핵심 개념</h2><ul>
@@ -59,7 +60,7 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>&quot;Known&quot; 표현</b>: Q46 (최단 경로는 P이지만, NP-hard가 아니라고 &quot;알려졌다&quot;고 하려면 P≠NP 증명이 필요하다)</li>
 </ul>
 <h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — Q6 패턴</h3><p>A가 NP-complete이고, A → B가 다항식 시간 reduction이며, B ∈ NP이다. B는 NP-complete인가? 그렇다. 어려움은 A → B로 흐르므로 B는 NP-hard이고, B ∈ NP는 주어졌으므로 NP-hard + in NP = NP-complete이다. Q6에서 빠뜨린 옵션이 바로 이것이다.</p></div>
-<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<h2>3. 문제별 보강 개념</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
 <tr><td>Q4</td><td>판정 문제 vs 최적화 문제; decision version의 verifier; 최대성(maximality)은 다항식 시간에 검증 불가</td></tr>
 <tr><td>Q5</td><td>NP-hard의 정의 (NP-complete 문제로부터의 reduction); hardness만 전달되고 membership은 전달되지 않음</td></tr>
 <tr><td>Q6</td><td>NP-complete 판정법 (NP-hard + in NP); reduction의 transitivity; MST ∈ P</td></tr>
@@ -73,6 +74,161 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <tr><td>Q44</td><td>Transitivity 연쇄 A → B → C; P ⊆ NP; NP-completeからの reduction ⇒ NP-hard</td></tr>
 <tr><td>Q46</td><td>최단 경로 알고리즘 (Dijkstra / Bellman–Ford); &quot;NP-hard인 P 문제 ⇔ P=NP&quot;</td></tr>
 </table>
+<h2>4. 문제 전문 (축약 없음) + 리즈닝</h2>
+<div class="q"><div class="qhead"><h3>Q4</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 판정 문제 vs 최적화 문제; decision version의 verifier; 최대성(maximality)은 다항식 시간에 검증 불가</p>
+<p class="stem">Consider the problem of finding the largest Independent Set:
+Input: an undirected graph G=(V,E)
+Output: an independent set of G of maximal size.
+True or False: The Largest Independent Set Problem is known to be in the class NP.</p>
+<ol class="opts">
+<li class="">True</li>
+<li class="correct yoursel">False<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> Decision version은 NP-complete이지만, 최적화 문제 자체는 NP의 원소가 아니다. &quot;NP에 속한다&quot;는 판정 문제에 대한 말이다</p>
+<p class="why"><span class="lbl">이유</span><br>NP는 *판정* 문제의 클래스다. 최적화 버전은 최대 집합을 묻고, 판정 버전('크기 ≥ k인 independent set이 있는가?')이 NP-complete이지만, 최적화 문제 자체는 NP에 속하지 않는다 — 최대성을 다항식 시간에 검증할 수 없다.</p></div>
+<div class="q"><div class="qhead"><h3>Q5</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> NP-hard의 정의 (NP-complete 문제로부터의 reduction); hardness만 전달되고 membership은 전달되지 않음</p>
+<p class="stem">Suppose there is some problem A and we have seen a polynomial time reduction from SAT to A. Select exactly one option that must be true.</p>
+<ol class="opts">
+<li class="correct yoursel">A is known to be in the class NP-hard.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">A is known to be in the class NP-complete.</li>
+<li class="">A is known to be in the class NP.</li>
+<li class="">None of the options must be true.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> SAT가 NP-complete이므로 SAT → A는 A가 NP-hard임을 보인다. A가 NP에 속한다는 보장은 없다 → NP-complete은 단정 불가</p>
+<p class="why"><span class="lbl">이유</span><br>SAT는 NP-complete라 SAT → A(poly)는 A가 모든 NP 문제만큼 어렵다는 뜻: A는 NP-hard. A가 NP에 속할 필요는 없다(따라서 NP-complete일 필요도 없다) — reduction은 어려움만 전달하고, 소속은 전달하지 않는다.</p></div>
+<div class="q"><div class="qhead"><h3>Q6</h3><span class="badge partial">◐ 부분 정답 — 참인 옵션 하나 누락</span></div>
+<p class="supp"><b>보강 개념:</b> NP-complete 판정법 (NP-hard + in NP); reduction의 transitivity; MST ∈ P</p>
+<p class="stem">Let A, B be two problems in the class NP. Let I be an input to problem A, and let S be a candidate solution for this input. Finally, denote by MST the problem that takes as input, an undirected, weighted graph and output a minimum spanning tree, if such a tree exists, or outputs False otherwise.
+Check ALL true statements:</p>
+<ol class="opts">
+<li class="correct">If A is NP-complete and A -&gt; B, then B is also NP-Complete<span class="tag c">✓ 정답</span><span class="tag missed">놓친 정답</span></li>
+<li class="correct yoursel">MST is in the class P.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">It is possible to verify in polynomial time if S is a valid solution to problem A for the input I.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">If A is NP-complete and A -&gt; MST, then P=NP.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> (i) A가 NP-complete이면 모든 NP 문제는 A로, A → B와 transitivity로 B로 reduce된다 → B는 NP-hard, B ∈ NP이므로 NP-complete. <b>이 옵션을 빠뜨린 것이 실수.</b> (ii)(iii)(iv)는 맞다: MST ∈ P이므로 NP-complete이 MST로 reduce되면 P=NP</p>
+<p class="why"><span class="lbl">이유</span><br>이것이 다시 배울 포인트. (i)은 참이다: A가 NP-complete이면 모든 NP 문제는 A로 reduce되고, A → B와 transitivity에 의해 모든 NP 문제는 B로 reduce되므로 B는 NP-hard — 그리고 B ∈ NP가 주어졌으니 B는 NP-complete. Reduction 방향이 핵심: 어려움은 화살표 *방향으로* 흐르고, 소속은 *역방향으로* 흐른다. (ii)–(iv)는 답한 대로 모두 맞다.</p></div>
+<div class="q"><div class="qhead"><h3>Q16</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Reduction과 verifier의 합성 (A의 instance를 B로 reduce한 뒤 B의 verifier 사용)</p>
+<p class="stem">Reduction Theory: Consider problem A and problem B, where A -&gt; B, and B is known to be in NP.
+1. A is known to be in P.
+2. A is known to be in NP.
+3. A is known to be NP Complete.
+4. B is known to be in P.
+Which statements are true?</p>
+<ol class="opts">
+<li class="">1, 2, and 4</li>
+<li class="correct yoursel">2 only<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">2 and 3</li>
+<li class="">2, 3, and 4</li>
+<li class="">None of the statements are true.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 소속은 역방향으로만 흐른다. A ∈ NP만 따라온다. A ∈ P, A가 NP-complete, B ∈ P는 아무것도 알 수 없다</p>
+<p class="why"><span class="lbl">이유</span><br>소속은 poly reduction을 따라 역방향으로 흐른다: A의 instance를 B로 reduce한 뒤 B의 verifier를 쓰면 A를 검증할 수 있다. A ∈ P, A가 NP-complete, B ∈ P에 대해서는 알려진 것이 없다.</p></div>
+<div class="q"><div class="qhead"><h3>Q19</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> NP 소속 + 지수 하한 ⇒ 클래스 분리; 단, 현실에서는 어떤 NP 문제에 대해서도 (2)가 증명된 바 없음 (가정법 문제)</p>
+<p class="stem">Head TA Tim has been working on a problem Q. He correctly proved the following two statements: (1) There exists a verifier for Q that runs in polynomial time.(2) Every algorithm that solves the problem Q runs in time greater or equal to 2^n, where n is the input size.
+Which of the following can we conclude from Tim&#x27;s work?</p>
+<ol class="opts">
+<li class="">P is equal to NP.</li>
+<li class="correct yoursel">P is not equal to NP.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Nothing new can be concluded about the relation between P and NP.</li>
+<li class="">NP is equal to NP-hard.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> (1)은 Q ∈ NP, (2)는 Q ∉ P. NP에는 속하고 P에는 속하지 않는 문제는 P ≠ NP를 증명한다</p>
+<p class="why"><span class="lbl">이유</span><br>(1)은 Q ∈ NP, (2)는 Q ∉ P. NP에는 속하지만 P에는 속하지 않는 문제는 두 클래스를 분리한다 — 즉 P ≠ NP. (실제로는 어떤 NP 문제에 대해서도 (2)가 증명된 바 없다; 이 문제는 *만약 그렇다면* 무엇을 뜻하는지를 묻는다.)</p></div>
+<div class="q"><div class="qhead"><h3>Q21</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 화살표 방향; &quot;B의 poly 알고리즘&quot;이 A에 대해 말해주는 것은 없음</p>
+<p class="stem">Let A, B, C be problems such that:
+• There exists a reduction from A to C.
+• There exists a reduction from B to C.
+• A is known to be in the class NP-hard.
+True or False: The existence of a polynomial time algorithm that solves problem B would imply that P=NP.</p>
+<ol class="opts">
+<li class="">True</li>
+<li class="correct yoursel">False<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> B → C는 C가 B만큼 어렵다는 뜻일 뿐. 어려움은 역방향으로 흐르지 않는다. P=NP는 A의 poly 알고리즘에서 따라오지 B의 알고리즘이 아니다</p>
+<p class="why"><span class="lbl">이유</span><br>B → C는 C가 B만큼은 어렵다는 뜻일 뿐이다. B의 poly 알고리즘은 A(나 C)에 대해 아무것도 말해주지 않는다: 화살표는 C를 *향하고*, 어려움은 역방향으로 흐르지 않는다. P = NP는 A의 poly 알고리즘에서 따라오지, B의 알고리즘이 아니다.</p></div>
+<div class="q"><div class="qhead"><h3>Q24</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 절 분할(clause splitting) 구성; equisatisfiability(만족 가능성 보존) vs 논리적 동치의 차이</p>
+<p class="stem">Recall the reduction from SAT to 3-SAT by transforming each clause of an input of SAT into new clauses with at most three literals. If we apply the transformation covered in the lectures to the clause:
+x₁ ∨ ¬x₂ ∨ x₃ ∨ x₄ ∨ ¬x₅ ∨ ¬x₆
+we need to introduce</p>
+<ol class="opts">
+<li class="correct yoursel">Three new variables.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Four new variables.</li>
+<li class="">Two new variables.</li>
+<li class="">No new variables! We can break it into two clauses with three literals each.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> k개 literal 절은 k−3개 새 변수. 6−3=3개, 절 4개: (x₁∨¬x₂∨y₁) ∧ (¬y₁∨x₃∨y₂) ∧ (¬y₂∨x₄∨y₃) ∧ (¬y₃∨¬x₅∨¬x₆). &quot;두 절로 쪼갠다&quot;는 3-literal 제한을 어긴다</p>
+<p class="why"><span class="lbl">이유</span><br>k개 literal의 절은 k − 3개의 새 변수가 필요: 6 − 3 = 3개, ≤ 3 literal인 절 4개가 된다. 예: (x₁∨¬x₂∨y₁) ∧ (¬y₁∨x₃∨y₂) ∧ (¬y₂∨x₄∨y₃) ∧ (¬y₃∨¬x₅∨¬x₆).</p></div>
+<div class="q"><div class="qhead"><h3>Q33</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 차수 상한 ⇒ clique 크기 상한; 열거 비용은 정점당 상수(상수가 천문학적으로 커도 상수); P vs NP-complete의 조건부 관계</p>
+<p class="stem">Consider the Clique-6515 problem:
+Input: an undirected graph G=(V,E) such that every vertex has degree at most 6515.
+Output: a clique of maximal size.
+Check ALL true statements</p>
+<ol class="opts">
+<li class="correct yoursel">Clique-6515 belongs to the class P.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">Clique-6515 belongs to the class NP.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Clique-6515 belongs to the class NP-complete.</li>
+<li class="">Clique-6515 belongs to the class NP-hard.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> Clique 크기는 ≤ 6516(상수). 이웃 부분집합 열거는 정점당 상수 시간 → P에 속하고, 따라서 NP에도 속한다. NP-complete/NP-hard라면 P=NP가 된다</p>
+<p class="why"><span class="lbl">이유</span><br>Clique 크기는 차수 + 1 ≤ 6516으로 상수다. 각 정점마다 (≤ 6515개) 이웃의 부분집합을 열거 — 정점당 상수 시간이라 n에 대해 polynomial(상수가 천문학적으로 크지만). P에 속하므로 NP에도 속한다. NP-complete/NP-hard라면 P = NP가 된다.</p></div>
+<div class="q"><div class="qhead"><h3>Q36</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Halting의 undecidability; undecidability도 hardness처럼 화살표 방향으로만 흐른다</p>
+<p class="stem">Consider problem A, problem B, and problem C, where A -&gt; B, and B -&gt; C, and C is the Halting Problem.
+Which of the following are true?</p>
+<ol class="opts">
+<li class="">A must be undecidable.</li>
+<li class="">B must be undecidable.</li>
+<li class="correct yoursel">C is undecidable.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">We cannot make any of these determinations about A, B, and C without more information.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> C=Halting이 undecidable인 것은 C 자체의 알려진 사실. A, B는 decidable일 수 있다 — decidable한 문제도 undecidable한 문제로 reduce될 수 있다. 그래서 &quot;아무것도 결정할 수 없다&quot;도 거짓</p>
+<p class="why"><span class="lbl">이유</span><br>Halting은 undecidable — C 자체에 대한 알려진 사실이다. 하지만 A와 B는 undecidable일 필요가 없다: A → C는 C가 A만큼은 어렵다는 뜻일 뿐이고, decidable한 문제도 undecidable한 문제로 reduce될 수 있다. 그래서 '아무것도 결정할 수 없다'도 거짓 — C는 결정할 수 있다.</p></div>
+<div class="q"><div class="qhead"><h3>Q43</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 특수 경우(special case) 잡기: b = a(a−1)/2; 일반화(generalisation) 방향</p>
+<p class="stem">Consider the Dense Subgraph Problem:
+Input: undirected graph G, and natural numbers a, b.
+Output: a subgraph H of G with exactly a vertices and b edges.
+The Dense Subgraph Problem can be shown to be NP-hard because it is a generalization of</p>
+<ol class="opts">
+<li class="correct yoursel">Clique-search<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Vertex Cover</li>
+<li class="">Subset Sum</li>
+<li class="">SAT</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> b를 a(a−1)/2로 두면 부분그래프는 반드시 clique. Clique가 특수 경우이므로 Dense Subgraph가 Clique를 일반화한다 → NP-hard</p>
+<p class="why"><span class="lbl">이유</span><br>b = a(a−1)/2로 두면 a개 정점에 그만큼 간선이 있는 부분그래프는 반드시 clique다. 즉 Clique가 특수 경우이고, Dense Subgraph가 이를 일반화한다.</p></div>
+<div class="q"><div class="qhead"><h3>Q44</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Transitivity 연쇄 A → B → C; P ⊆ NP; NP-completeからの reduction ⇒ NP-hard</p>
+<p class="stem">You are given problems A, B, and C such that A is in the class P, B is NP-complete, and C is not known to be in the class NP. You are told that A reduces to B and B reduces to C.
+Check ALL true statements:</p>
+<ol class="opts">
+<li class="correct yoursel">A reduces to C.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">If S is a candidate solution to an instance I for problem C, we can check in polynomial time if S is indeed a solution.</li>
+<li class="correct yoursel">C is NP-hard.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">A is in the class NP.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> A → C (transitivity), C는 NP-hard (B가 NP-complete이고 B → C), A ∈ NP (A ∈ P이므로). 단, C의 NP 소속은 미상이라 후보 해 검증 가능성은 단정 불가</p>
+<p class="why"><span class="lbl">이유</span><br>Transitivity: A → B → C이므로 A → C. B가 NP-complete이고 B → C이므로 C는 NP-hard(어려움은 화살표 방향으로 흐른다). A ∈ P ⇒ A ∈ NP (P ⊆ NP). 하지만 C의 NP 소속은 *미상* — C의 후보 해가 poly 시간에 검증 가능하다고 가정할 수 없다.</p></div>
+<div class="q"><div class="qhead"><h3>Q46</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 최단 경로 알고리즘 (Dijkstra / Bellman–Ford); &quot;NP-hard인 P 문제 ⇔ P=NP&quot;</p>
+<p class="stem">Consider the following problem:
+&quot;Given an input of a weighted graph G = (V, E), and two vertices u and v, output the shortest path between the vertices if it exists, and NO otherwise. &quot;
+Which of the following statements is true?</p>
+<ol class="opts">
+<li class="">This problem is known to be in NP Hard.</li>
+<li class="correct yoursel">It is not known whether or not this problem is in NP Hard.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">This problem is known not to be in NP Hard.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 최단 경로는 P에 속한다. &quot;NP-hard가 아닌 것으로 알려졌다&quot;고 하려면 P≠NP 증명이 필요하다. P vs NP 미해결이므로 NP-hard 여부는 엄밀히 &quot;미상&quot;이다</p>
+<p class="why"><span class="lbl">이유</span><br>최단 경로는 P에 속한다(Dijkstra/Bellman–Ford). 'NP-hard가 아닌 것으로 알려졌다'고 하려면 P ≠ NP를 증명해야 한다: 만약 NP-hard라면 P = NP가 따라오기 때문이다. P vs NP가 미해결이므로 NP-hard 여부는 엄밀히 '미상'이다. Q4/Q17과 같은 주의 깊은 표현 — '알려졌다'는 증명됐다는 뜻이지 '아마도'라는 뜻이 아니다.</p></div>
 <h2>셀프체크 (클릭하면 답이 보인다)</h2>
 <details><summary>A가 NP-complete, A → B가 다항식 시간, B ∈ NP이다. B는 NP-complete인가?</summary><p>그렇다 — 어려움이 화살표 방향으로 흘러 B는 NP-hard이고, B ∈ NP이므로 NP-complete이다.</p></details>
 <details><summary>P = NP라면 모든 NP 문제는 P에 속하는가?</summary><p>그렇다, 정의상: P = NP는 poly verifier가 있는 모든 문제가 poly 알고리즘도 가진다는 뜻이다.</p></details>
