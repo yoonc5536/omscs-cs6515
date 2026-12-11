@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M8 — 8. Asymptotic Analysis &amp; Polynomial Time (input size)</h1>
-<div class="prio"><b>M8 · 8순위 — 전 범위</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<div class="prio"><b>M8 · 8순위 — 전 범위</b></div><p class="sub"><b>문제 전문 + 정답 포함.</b> 본고사는 2026년 12월 7일에 마감됐다. 정답은 Canvas 키가 아니라 내 독립 풀이이다 — practice quiz에는 정답이 표시되지 않는다. 교수진의 키와 다르면 알려달라.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
 <p class="sub">Cross-cutting · Practice 문제: Q14, Q32</p>
 <h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: O-표기법, 입력 크기/인코딩, polynomial vs exponential. &quot;입력 크기&quot;가 무엇인지가 이 카테고리의 전부다.</div>
 <h2>1. 핵심 개념</h2><ul>
@@ -53,10 +54,40 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>Dominance 비교</b>: 제약 조건(m ≤ n², k ≤ 2ⁿ) 하에서 어느 쪽이 어느 쪽을 dominate하는지 (Q32: log m ≤ 2 log n, k는 1까지 작아질 수 있다)</li>
 </ul>
 <h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — 이진으로 쓰인 k</h3><p>k는 이진으로 쓰이므로 입력 크기는 약 log k 비트다. O(n·k)는 2^(log k)처럼 커진다 — 입력 크기에 대해 지수적이다. O(n log k)는 polynomial이다. “k”와 “log k”의 차이가 이 카테고리의 전부다.</p></div>
-<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<h2>3. 문제별 보강 개념</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
 <tr><td>Q14</td><td>Binary encoding; \</td></tr>
 <tr><td>Q32</td><td>제약 조건 하의 bounding (m≤n² ⇒ log m ≤ 2 log n; k≥1 ⇒ O(k)는 dominate하지 못함); dominance = 점근적으로 ≥</td></tr>
 </table>
+<h2>4. 문제 전문 (축약 없음) + 리즈닝</h2>
+<div class="q"><div class="qhead"><h3>Q14</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Binary encoding; \</p>
+<p class="stem">A problem takes a graph G = (V, E) and a positive integer k as input. We are given the constraint |V| ≤ k.
+Select all of the following which are polynomial in terms of the input size.</p>
+<ol class="opts">
+<li class="correct yoursel">O(|E| log k)<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">O(|V| |E|)<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">O(|E| + k)</li>
+<li class="">O(|E|^{log_2 k})</li>
+<li class="">O(|V|^k)</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> E\</p>
+<p class="why"><span class="lbl">이유</span><br>정정 (상단 노트 참조): 4번 옵션은 O(|E| log²k)가 아니라 O(|E|^{log₂k})이다. |E|^{log₂k} = k^{log₂|E|}는 log k에 대해 지수적이므로 polynomial이 아니고, 빼둔 것이 맞다. 입력 크기는 k를 이진으로 세므로(log k 비트) k 자체가 입력 크기에 대해 지수적이다: O(|E|+k)와 O(|V|^k)는 pseudo-polynomial이다. polynomial인 것은 O(|E| log k)와 O(|V||E|)뿐이다.</p></div>
+<div class="q"><div class="qhead"><h3>Q32</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 제약 조건 하의 bounding (m≤n² ⇒ log m ≤ 2 log n; k≥1 ⇒ O(k)는 dominate하지 못함); dominance = 점근적으로 ≥</p>
+<p class="stem">Consider a problem P that takes as input an array of size n, an array of size m, and a positive value k. Furthermore, the following constraints apply:
+1 ≤ n
+1 ≤ m ≤ n^2
+1 ≤ k ≤ 2^n
+Which of the following statements are true? Select all that apply.</p>
+<ol class="opts">
+<li class="">O(k) dominates O(mn log k).</li>
+<li class="">O(k) dominates O(2^n).</li>
+<li class="">O(log m) dominates O(log n).</li>
+<li class="correct yoursel">O(n log n) dominates O(log m).<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">O(m+n) dominates O(n).<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> log m ≤ 2 log n ≤ n log n, m+n ≥ n. k는 1까지 작아질 수 있어 O(k)는 O(mn log k)나 O(2ⁿ)을 dominate하지 못하고, log m은 0이 될 수 있어 log n을 dominate하지 못한다</p>
+<p class="why"><span class="lbl">이유</span><br>log m ≤ 2 log n ≤ n log n이고, m+n ≥ n. 나머지는 틀렸다: k는 1까지 작아질 수 있어 O(k)는 O(mn log k)(최대 n⁴)나 O(2ⁿ)을 dominate하지 못하고, log m은 0이 될 수 있어(m=1) log n을 dominate하지 못한다.</p></div>
 <h2>셀프체크 (클릭하면 답이 보인다)</h2>
 <details><summary>정수 k의 입력 크기는?</summary><p>약 log k 비트이다 (이진 인코딩).</p></details>
 <details><summary>O(|E|^log₂k)는 입력 크기 기준 polynomial인가?</summary><p>아니다: |E|^log₂k = k^log₂|E|로, log k에 대해 지수적이다.</p></details>
