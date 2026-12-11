@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M10 — 1-Page Cheat Sheet</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M10 — 1-Page Cheat Sheet</h1>
+<div class="prio"><b>M10 · Cheat sheet — for the morning of the exam</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<p class="sub">For the morning of the exam only — this sheet is a reminder, not a substitute for the concept sheets. If a line here looks unfamiliar, go back to its sheet (M0–M8) instead of memorising it.</p>
+<table class="plain"><tr><th>Topic</th><th>Formula / rule</th></tr>
+<tr><td><b>Master Theorem</b></td><td>T(n) = aT(n/b) + f(n). Let L = n^(log_b a). f ≪ L → Θ(L); f ≈ L → Θ(L log n); f ≫ L (+ regularity) → Θ(f(n)).</td></tr>
+<tr><td><b>Recurrence tree</b></td><td>Level k: a^k subproblems of size n/b^k. Total = sum over levels.</td></tr>
+<tr><td><b>DP table (4 steps)</b></td><td>Define subproblem → recurrence → base case → return value. Table size = number of DISTINCT subproblems.</td></tr>
+<tr><td><b>0/1 vs unbounded knapsack</b></td><td>0/1: T[i][k] uses T[i−1][k−wᵢ]. Unbounded: T[k] uses T[k−wᵢ].</td></tr>
+<tr><td><b>DFS intervals</b></td><td>u ancestor of v ⇔ [pre(v), post(v)] ⊆ [pre(u), post(u)]. Back edge ⇔ ancestor. Cycle ⇔ a back edge exists.</td></tr>
+<tr><td><b>SCC condensation</b></td><td>Condensation is a DAG. Acyclic ⇒ every SCC is a singleton, |C| = |V|.</td></tr>
+<tr><td><b>Topological order</b></td><td>Always exists in a DAG. Unique ⇔ Hamiltonian path exists.</td></tr>
+<tr><td><b>Counting</b></td><td>Forest: m = n − |C|. Cyclomatic number: m − n + 1. Clique size ≤ degree + 1. Good pivot: |A&lt;p|, |A&gt;p| ≤ 3n/4.</td></tr>
+<tr><td><b>Floyd–Warshall</b></td><td>D(k,i,j) = min(D(k−1,i,j), D(k−1,i,k) + D(k−1,k,j)). D(i,i) &lt; 0 ⇒ negative cycle. O(|V|³).</td></tr>
+<tr><td><b>Max-flow = min-cut</b></td><td>Max flow value = min cut capacity. Residual: forward c − f, backward f. Edmonds–Karp (BFS): O(VE²).</td></tr>
+<tr><td><b>Fermat&#x27;s little theorem</b></td><td>p prime, p ∤ a ⇒ a^(p−1) ≡ 1 (mod p).</td></tr>
+<tr><td><b>RSA layers</b></td><td>Public-key encryption = confidentiality. Private-key encryption = signing (NO confidentiality). Peel from the outside.</td></tr>
+<tr><td><b>Duality</b></td><td>Primal max{cᵀx : Ax ≤ b, x ≥ 0} ↔ dual min{bᵀy : Aᵀy ≥ c, y ≥ 0}. Weak: cᵀx ≤ bᵀy. Strong: equal at optimum (feasible + bounded).</td></tr>
+<tr><td><b>Dual unbounded ⇒ primal infeasible</b></td><td>Weak duality bounds the dual; a feasible primal would contradict unboundedness.</td></tr>
+<tr><td><b>Reductions</b></td><td>A → B: B at least as hard as A. B ∈ NP ⇒ A ∈ NP. NP-complete = NP-hard + in NP. P ⊆ NP.</td></tr>
+<tr><td><b>Input size</b></td><td>Integer k in binary = log k bits. O(n·k) is pseudo-polynomial. |E|^log₂k = k^log₂|E| is NOT polynomial.</td></tr>
+<tr><td><b>FFT</b></td><td>Product of degree d needs d + 1 points; N must be a power of 2.</td></tr>
+<tr><td><b>Median-of-medians</b></td><td>Groups of 5 or 7 → linear. Groups of 3 → NOT linear.</td></tr>
+<tr><td><b>Select-all discipline</b></td><td>Go option by option to the END. Ask “could this one ALSO be true?” — especially restatements (Q6) and the last, conceptual option (Q48).</td></tr>
+</table>
+<hr><p class="sub">Built from the Fall 2026 CS 6515 practice cumulative final (Weeks 1–14). Personal study notes, not affiliated with Georgia Tech.</p>
+</body></html>
