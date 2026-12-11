@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M9 — Select-All Trap Drill + Construction Drills</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M9 — Select-All Trap Drill + Construction Drills</h1>
+<div class="prio"><b>M9 · Drills — after the concept sheets</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<p class="sub">10 new variant questions (not from the practice): D1–D3 reduction direction, D4–D5 RSA layers, D6–D7 “known”, D8 input size, D9 Master Theorem, D10 build-a-dual. Answer each one <b>before</b> opening the reveal box — the drill only works if you commit first.</p>
+<div class="q"><div class="qhead"><h3>D1</h3><span class="badge ok">Reduction direction (Q6 pattern)</span></div>
+<p class="stem">Let A be NP-complete and B ∈ NP, with a polynomial-time reduction A → B. Check ALL true statements:</p>
+<ol class="opts">
+<li>B is NP-hard.</li>
+<li>B is NP-complete.</li>
+<li>B is in P.</li>
+<li>If B is in P, then P = NP.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (0) B is NP-hard., (1) B is NP-complete., (3) If B is in P, then P = NP.</p><p>Hardness flows along the arrow: A NP-complete → B makes B NP-hard (0). B ∈ NP was given, so NP-hard + in NP = NP-complete (1). B ∈ P is not known (2 is false) — but if B were in P, every NP problem would reduce to B and land in P, so P = NP (3). This is the exact shape of the option missed in Q6: check the restatement-style option too.</p></details></div>
+<div class="q"><div class="qhead"><h3>D2</h3><span class="badge ok">Reduction direction (reversed arrow)</span></div>
+<p class="stem">Let C be NP-complete and D ∈ NP, with a polynomial-time reduction D → C. Check ALL true statements:</p>
+<ol class="opts">
+<li>D is NP-hard.</li>
+<li>C is NP-hard.</li>
+<li>D is in P.</li>
+<li>The reduction D → C shows that C is at least as hard as D.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (1) C is NP-hard., (3) The reduction D → C shows that C is at least as hard as D.</p><p>The arrow points D → C, so hardness flows to C, not to D: C is NP-hard (given, it is NP-complete) (1), and C is at least as hard as D (3). Nothing is known about D&#x27;s hardness (0 is false) or about D ∈ P (2 is false). The direction of the arrow is the whole question.</p></details></div>
+<div class="q"><div class="qhead"><h3>D3</h3><span class="badge ok">Undecidability (Q36 pattern)</span></div>
+<p class="stem">Let H be the Halting problem (undecidable) and A any problem, with a reduction A → H. Check ALL true statements:</p>
+<ol class="opts">
+<li>A is undecidable.</li>
+<li>H is at least as hard as A.</li>
+<li>A could be decidable.</li>
+<li>If H were decidable, then A would be decidable.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (1) H is at least as hard as A., (2) A could be decidable., (3) If H were decidable, then A would be decidable.</p><p>Hardness flows to the target: H is at least as hard as A (1), so A could perfectly well be decidable (2) — a decidable problem can reduce to an undecidable one. Membership flows backwards, so a decider for H would give a decider for A (3). Only (0) is false: A → H says nothing about A&#x27;s decidability.</p></details></div>
+<div class="q"><div class="qhead"><h3>D4</h3><span class="badge ok">RSA layers (Q48 pattern)</span></div>
+<p class="stem">Alice encrypts a message M with her private key, then encrypts the result with Bob&#x27;s public key. Charlie intercepts the ciphertext. Check ALL true statements:</p>
+<ol class="opts">
+<li>Bob can recover M.</li>
+<li>Charlie can recover M.</li>
+<li>Anyone with Alice&#x27;s public key can undo the inner layer — once the outer layer is removed.</li>
+<li>Alice&#x27;s private-key encryption added confidentiality.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (0) Bob can recover M., (2) Anyone with Alice&#x27;s public key can undo the inner layer — once the outer layer is removed.</p><p>Peel from the outside: the outer layer needs Bob&#x27;s private key, so only Bob gets past it (0); Charlie cannot (1 is false). Once the outer layer is off, the inner layer is private-key encryption, which anyone with Alice&#x27;s public key can undo (2). That is exactly why private-key encryption adds no confidentiality (3 is false) — it is signing, the option missed in Q48.</p></details></div>
+<div class="q"><div class="qhead"><h3>D5</h3><span class="badge ok">RSA signing</span></div>
+<p class="stem">Alice “signs” a message by encrypting its hash with her private key and sends (message, signature). Check ALL true statements:</p>
+<ol class="opts">
+<li>Anyone with Alice&#x27;s public key can verify the signature.</li>
+<li>Only Bob can verify the signature.</li>
+<li>The signature provides confidentiality.</li>
+<li>The signature provides authenticity (only Alice could have made it).</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (0) Anyone with Alice&#x27;s public key can verify the signature., (3) The signature provides authenticity (only Alice could have made it).</p><p>Verification needs only Alice&#x27;s public key, so anyone can verify (0); “only Bob” (1) is false. A signature is not encryption for secrecy — it provides no confidentiality (2 is false) but it does provide authenticity, because only the holder of Alice&#x27;s private key could have produced it (3).</p></details></div>
+<div class="q"><div class="qhead"><h3>D6</h3><span class="badge ok">“Known” (Q46 pattern)</span></div>
+<p class="stem">Check ALL statements that are known to be true:</p>
+<ol class="opts">
+<li>Sorting n numbers is in P.</li>
+<li>3-SAT is not in P.</li>
+<li>The shortest-path problem is not NP-hard.</li>
+<li>MST is in P.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (0) Sorting n numbers is in P., (3) MST is in P.</p><p>Sorting and MST have polynomial algorithms — known (0, 3). “3-SAT is not in P” would settle P ≠ NP, so it is not known (1 is false). Likewise “shortest path is not NP-hard” would need a proof of P ≠ NP (2 is false) — this is the Q46 trap: a problem can be in P without it being known that it is not NP-hard.</p></details></div>
+<div class="q"><div class="qhead"><h3>D7</h3><span class="badge ok">“Known” + P = NP</span></div>
+<p class="stem">Check ALL true statements:</p>
+<ol class="opts">
+<li>P ⊆ NP is known.</li>
+<li>NP ⊆ P is known.</li>
+<li>If P = NP, then every NP-complete problem is in P.</li>
+<li>Integer factorisation is known to be in P.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (0) P ⊆ NP is known., (2) If P = NP, then every NP-complete problem is in P.</p><p>P ⊆ NP is a theorem (a poly algorithm is a poly verifier) (0). NP ⊆ P is exactly the open P vs NP question — not known (1 is false). If P = NP, every NP problem, hence every NP-complete problem, is in P (2). Factorisation is in NP ∩ coNP but is not known to be in P (3 is false).</p></details></div>
+<div class="q"><div class="qhead"><h3>D8</h3><span class="badge ok">Input size (Q14 pattern)</span></div>
+<p class="stem">An algorithm runs in time O(n·2^k), where n is the number of vertices and k is an integer given in binary (log k bits). Check ALL true statements:</p>
+<ol class="opts">
+<li>The running time is polynomial in the input size.</li>
+<li>The running time is pseudo-polynomial.</li>
+<li>O(n·k) is polynomial in the input size (k in binary).</li>
+<li>O(n log k) is polynomial in the input size.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (1) The running time is pseudo-polynomial., (3) O(n log k) is polynomial in the input size.</p><p>k in binary occupies log k bits, so 2^k is exponential in the input size: O(n·2^k) is not polynomial (0 is false) but pseudo-polynomial (1). O(n·k) is also exponential in log k — k itself is the problem (2 is false). O(n log k) is polynomial because log k is (part of) the input size (3). Same idea as Q14.</p></details></div>
+<div class="q"><div class="qhead"><h3>D9</h3><span class="badge ok">Master Theorem — weaker bounds are still true</span></div>
+<p class="stem">T(n) = 4T(n/2) + O(n). Check ALL true statements:</p>
+<ol class="opts">
+<li>T(n) = O(n²).</li>
+<li>T(n) = O(n² log n).</li>
+<li>T(n) = Ω(n²).</li>
+<li>The Master Theorem case 2 applies.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (0) T(n) = O(n²)., (1) T(n) = O(n² log n)., (2) T(n) = Ω(n²).</p><p>log₂4 = 2 &gt; 1, so this is case 1 and T(n) = Θ(n²). Hence O(n²) (0) and Ω(n²) (2) are both true — and so is the weaker upper bound O(n² log n) (1): a true statement does not stop being true for being weaker. Only (3) is false, because case 1 applies, not case 2. In select-all questions, do not mark a statement false just because a tighter bound exists.</p></details></div>
+<div class="q"><div class="qhead"><h3>D10</h3><span class="badge ok">Construction — build a dual (Q30 pattern)</span></div>
+<p class="stem">Consider the LP: maximise 3x₁ + 2x₂ subject to x₁ + x₂ ≤ 5, 2x₁ + x₂ ≤ 8, x₁, x₂ ≥ 0. Which of the following is its dual? Check ALL that apply (only one is correct):</p>
+<ol class="opts">
+<li>Minimise 5y₁ + 8y₂ subject to y₁ + 2y₂ ≥ 3, y₁ + y₂ ≥ 2, y₁, y₂ ≥ 0.</li>
+<li>Minimise 5y₁ + 8y₂ subject to y₁ + 2y₂ ≤ 3, y₁ + y₂ ≤ 2, y₁, y₂ ≥ 0.</li>
+<li>Maximise 5y₁ + 8y₂ subject to y₁ + 2y₂ ≥ 3, y₁ + y₂ ≥ 2, y₁, y₂ ≥ 0.</li>
+<li>Minimise 3y₁ + 2y₂ subject to y₁ + 2y₂ ≥ 5, y₁ + y₂ ≥ 8, y₁, y₂ ≥ 0.</li>
+</ol>
+<details><summary>Show answer</summary><p><b>Correct:</b> (0) Minimise 5y₁ + 8y₂ subject to y₁ + 2y₂ ≥ 3, y₁ + y₂ ≥ 2, y₁, y₂ ≥ 0.</p><p>Dual recipe: transpose A, swap b and c, flip max to min, flip ≤ to ≥. Here A = [[1,1],[2,1]], b = (5,8), c = (3,2). So the dual is min 5y₁ + 8y₂ s.t. y₁ + 2y₂ ≥ 3, y₁ + y₂ ≥ 2, y ≥ 0 — option (0). Check: primal optimum is 15 at (x₁,x₂) = (5,0); dual optimum is 15 at (y₁,y₂) = (3,0). Equal, as strong duality requires. The other options flip the wrong piece: (1) the inequality direction, (2) max/min, (3) b and c.</p></details></div>
+<hr><p class="sub">Built from the Fall 2026 CS 6515 practice cumulative final (Weeks 1–14). Personal study notes, not affiliated with Georgia Tech.</p>
+</body></html>
