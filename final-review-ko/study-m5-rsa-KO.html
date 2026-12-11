@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M5 — 5. Number Theory &amp; RSA</h1>
-<div class="prio"><b>M5 · 7순위 — 강의 1주 (W9)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<div class="prio"><b>M5 · 7순위 — 강의 1주 (W9)</b></div><p class="sub"><b>문제 전문 + 정답 포함.</b> 본고사는 2026년 12월 7일에 마감됐다. 정답은 Canvas 키가 아니라 내 독립 풀이이다 — practice quiz에는 정답이 표시되지 않는다. 교수진의 키와 다르면 알려달라.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
 <p class="sub">Week 9 · RA1–RA2 · Practice 문제: Q12, Q39, Q45, Q48</p>
 <h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: 모듈러 연산, gcd, 소수/합성수, 공개키/개인키의 개념. RSA의 &quot;층&quot;을 이해하려면 암호화와 서명의 차이부터 알아야 한다.</div>
 <h2>1. 핵심 개념</h2><ul>
@@ -54,12 +55,55 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>RSA 층 구조 (Q48 실수 포인트)</b>: 공개키로 암호화 = 기밀성, 개인키로 암호화 = 서명(기밀성 없음). 복호화 가능 여부는 &quot;안쪽 층을 풀 열쇠가 누구에게 있는가&quot;로 판정한다 — Bob만 가능, Charlie·Eve 불가. <b>이 개념을 M5 시트의 첫 장에 둔다.</b></li>
 </ul>
 <h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — 서명은 암호화가 아니다</h3><p>Alice가 개인키로 메시지를 암호화했다. 그녀의 공개키를 가진 사람은 누구나 복호화할 수 있다 — 기밀성은 전혀 없다. 대신 증명되는 것은 작성자다: 개인키는 Alice만 가지고 있다. 이것이 서명이고, Q48에서 빠뜨린 옵션이다.</p></div>
-<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<h2>3. 문제별 보강 개념</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
 <tr><td>Q12</td><td>gcd와 Bézout; 합성수 모듈러스 15=3·5</td></tr>
 <tr><td>Q39</td><td>Fermat&#x27;s little theorem의 조건 (소수 모듈러스, base가 배수가 아닐 것); 지수 mod (p−1) 축소</td></tr>
 <tr><td>Q45</td><td>Carmichael 수; pseudoprime; Fermat test는 one-sided (합성수는 통과할 수 있고, 소수는 절대 실패하지 않음)</td></tr>
 <tr><td>Q48</td><td>RSA 키 역할; 암호화 층의 순서 (바깥 층부터 푼다); 서명 vs 암호화; 누가 어떤 개인키를 가졌는지</td></tr>
 </table>
+<h2>4. 문제 전문 (축약 없음) + 리즈닝</h2>
+<div class="q"><div class="qhead"><h3>Q12</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> gcd와 Bézout; 합성수 모듈러스 15=3·5</p>
+<p class="stem">Consider a x ≡ 1(mod 15).
+For which of the following values of a does x(the multiplicative inverse) exist?</p>
+<ol class="opts">
+<li class="correct yoursel">2<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">3</li>
+<li class="correct yoursel">4<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">5</li>
+<li class="">6</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 역원은 gcd(a,15)=1일 때만 존재. 2, 4만 해당. 3, 5, 6은 15와 공약수가 있다</p>
+<p class="why"><span class="lbl">이유</span><br>mod 15 역원은 gcd(a, 15) = 1일 때만 존재. gcd(2,15)=gcd(4,15)=1; gcd(3,15)=3, gcd(5,15)=5, gcd(6,15)=3.</p></div>
+<div class="q"><div class="qhead"><h3>Q39</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Fermat&#x27;s little theorem의 조건 (소수 모듈러스, base가 배수가 아닐 것); 지수 mod (p−1) 축소</p>
+<p class="stem">Consider 9^{40} ≡ x (mod 41). What is the value of x? Express x as an integer between 0 and 40.</p>
+<p>내 답 (입력): <b>1</b> &nbsp;·&nbsp; 정답: <b>1</b> &nbsp;<span class="tag c">✓ 정답</span></p>
+<p class="keyline"><b>핵심 리즈닝:</b> 41은 소수이고 9는 배수가 아니므로 9⁴⁰ ≡ 1 (mod 41)</p>
+<p class="why"><span class="lbl">이유</span><br>41은 소수이고 9는 41의 배수가 아니므로 Fermat's little theorem에 의해 9⁴⁰ ≡ 1 (mod 41).</p></div>
+<div class="q"><div class="qhead"><h3>Q45</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Carmichael 수; pseudoprime; Fermat test는 one-sided (합성수는 통과할 수 있고, 소수는 절대 실패하지 않음)</p>
+<p class="stem">Consider a number N, which passes Fermat&#x27;s test for primality (result: &quot;prime.&quot;)
+True or False: N is prime.</p>
+<ol class="opts">
+<li class="">True</li>
+<li class="correct yoursel">False<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> Carmichael 수(예: 561)는 N과 서로소인 모든 base를 통과한다. 통과는 &quot;아마도 소수&quot;일 뿐이다</p>
+<p class="why"><span class="lbl">이유</span><br>Fermat 판정에는 false positive가 있다 — Carmichael 수(예: 561)는 N과 서로소인 모든 base를 통과하고, 다른 pseudoprime도 특정 base를 통과한다. 통과는 '합성수가 아님이 증명됨'이 아니라 '아마도 소수'일 뿐.</p></div>
+<div class="q"><div class="qhead"><h3>Q48</h3><span class="badge partial">◐ 부분 정답 — 참인 옵션 하나 누락</span></div>
+<p class="supp"><b>보강 개념:</b> RSA 키 역할; 암호화 층의 순서 (바깥 층부터 푼다); 서명 vs 암호화; 누가 어떤 개인키를 가졌는지</p>
+<p class="stem">Alice, Bob, and Charlie are sending each other messages and using RSA, and Eve is attempting to eavesdrop on their conversations. Alice, Bob, and Charlie have publicly published their public keys, and their private keys are secure and uncompromised.
+Alice encrypts a message using Bob&#x27;s public key, and then takes the result and encrypts it again using her private key. She sends this to Bob and Charlie. Eve is able to get a copy of the encrypted message.
+Which of the following statements are true? You may assume that Alice, Bob, and Charlie are using all other recommended security practices and a strong enough key to make brute force decryption infeasible.</p>
+<ol class="opts">
+<li class="correct yoursel">Bob can completely decrypt Alice&#x27;s message.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Charlie can completely decrypt Alice&#x27;s message.</li>
+<li class="">Eve can completely decrypt Alice&#x27;s message.</li>
+<li class="correct">Alice did not provide any meaningful confidentiality (protection from Eve&#x27;s interception) by encrypting her message with her private key.<span class="tag c">✓ 정답</span><span class="tag missed">놓친 정답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> Bob은 Alice의 공개키로 바깥 층을, 자신의 개인키로 안쪽 층을 푼다. Charlie·Eve는 안쪽 층에 Bob의 개인키가 필요해 못 푼다. <b>놓친 옵션: 개인키 암호화는 서명이라 공개키를 가진 누구나 풀 수 있어 기밀성을 더하지 않는다</b></p>
+<p class="why"><span class="lbl">이유</span><br>Bob은 복호화 가능: Alice의 공개키로 바깥 층을 풀고 자신의 개인키로 안쪽 층을 푼다. Charlie는 안 된다 — 안쪽 층에 Bob의 개인키가 필요. Eve도 마찬가지. 놓친 옵션: 개인키로 암호화하는 것은 *서명*이다 — 공개키를 가진 누구나 풀 수 있어 가로채기에 대한 기밀성을 더하지 않는다.</p></div>
 <h2>셀프체크 (클릭하면 답이 보인다)</h2>
 <details><summary>mod 15에서 4의 역원은?</summary><p>4이다. 4·4 = 16 ≡ 1 (mod 15)이기 때문이다.</p></details>
 <details><summary>9⁴⁰ mod 41은?</summary><p>1이다. Fermat&#x27;s little theorem에 의해 (41은 소수).</p></details>
