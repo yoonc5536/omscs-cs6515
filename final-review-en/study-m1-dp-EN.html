@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M1 — 1. Dynamic Programming</h1>
-<div class="prio"><b>M1 · Priority 4 — 3 weeks of lectures (W1–2, 5)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<div class="prio"><b>M1 · Priority 4 — 3 weeks of lectures (W1–2, 5)</b></div><p class="sub"><b>Full questions + answers.</b> The cumulative final closed on Dec 7, 2026. Answers are my own independent solutions, not a Canvas key — the practice quiz shows no key. Flag anything that disagrees with the course staff's key.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
 <p class="sub">Weeks 1–2, 5 · DP1–DP3 · FIB / LIS / LCS, Knapsack, Chain Matrix Multiplication, Shortest Paths (DP view) · Practice questions: Q13, Q17, Q20, Q22, Q25, Q27, Q49</p>
 <h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — Recursion + memoisation, the definition of a subproblem, and how to read a recurrence. “Filling the table” only means something once these are clear.</div>
 <h2>1. Core concepts</h2><ul>
@@ -55,7 +56,7 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>In P ⇒ in NP</b> — Edit distance is in P by DP, hence in NP (Q17). Chain Matrix Multiplication is already in P, so a new polynomial algorithm says nothing about P vs NP (Q49).</li>
 </ul>
 <h2>2. Mini example</h2><div class="concept"><h3>Mini example — fib, and 0/1 vs unbounded</h3><p>fib(5): distinct subproblems are fib(0)…fib(5) — 6 of them. The recursion tree has far more calls. Knapsack: 0/1 uses T[i−1][k−wᵢ] (each item once); unbounded uses T[k−wᵢ] (reuse allowed). One index difference, completely different problem.</p></div>
-<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<h2>3. Supplementary concepts per problem</h2><table class="plain"><tr><th>Q</th><th>Supplementary concept</th></tr>
 <tr><td>Q13</td><td>Subset-sum DP table indexing (i, k); 0/1 recurrence; binary encoding of K and pseudo-polynomial.</td></tr>
 <tr><td>Q17</td><td>Edit-distance DP (table |s₁|×|s₂|, 3 operations → recurrence); decision vs optimisation version.</td></tr>
 <tr><td>Q20</td><td>Rooted subtree definition; counting subproblems by root choice; tree DP vs subset DP.</td></tr>
@@ -64,6 +65,106 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <tr><td>Q27</td><td>Unbounded reuse in the recurrence (T[k−wᵢ], not T[i−1][k−wᵢ]); monotonicity from non-negative values; return-value choice.</td></tr>
 <tr><td>Q49</td><td>Problem already in P; polynomial ≠ NP-complete; “a new algorithm” does not change the complexity class.</td></tr>
 </table>
+<h2>4. Full problems (unabridged) + reasoning</h2>
+<div class="q"><div class="qhead"><h3>Q13</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Subset-sum DP table indexing (i, k); 0/1 recurrence; binary encoding of K and pseudo-polynomial.</p>
+<p class="stem">Consider the Coin Change Problem:
+Input: An array C = [ c_1, c_2, …, c_n ] of natural numbers, representing n distinct coin denominations, and a natural number K.
+Output: True if it is possible to make change for the amount K using coins with the given denominations, or False otherwise.
+In this problem, you are trying to make change with some subset of n coins, one of each possible denomination (0/1 version). While there could be multiple solutions to this problem, which of these represents the overall runtime for a known solution?</p>
+<ol class="opts">
+<li class="correct yoursel">O(n K)<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">O(n^2)</li>
+<li class="">O(n)</li>
+<li class="">O(n log (K))</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>DP table n × K (one coin each): T[i][k] = can we make k with first i coins. O(nK) time, pseudo-polynomial.</p></div>
+<div class="q"><div class="qhead"><h3>Q17</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Edit-distance DP (table |s₁|×|s₂|, 3 operations → recurrence); decision vs optimisation version.</p>
+<p class="stem">Consider the following problem:
+&quot;Given an input of two strings, output the minimum number of edits (insertions, deletions, and substitution of characters) needed to transform the first string into the second.&quot;
+Mark all of the true options below.</p>
+<ol class="opts">
+<li class="correct yoursel">This problem is known to be in P.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">This problem is not known to be in P.</li>
+<li class="">This problem is known not to be in P.</li>
+<li class="correct yoursel">This problem is known to be in NP.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">This problem is not known to be in NP.</li>
+<li class="">This problem is known not to be in NP.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Classic DP in O(|s₁|·|s₂|), so in P — and everything in P is in NP. The other four options contradict this.</p></div>
+<div class="q"><div class="qhead"><h3>Q20</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Rooted subtree definition; counting subproblems by root choice; tree DP vs subset DP.</p>
+<p class="stem">A dynamic programming algorithm takes as an input a rooted tree on n vertices and solves subproblems of the form of rooted subtrees.
+[Definitions: A rooted tree is a tree in graph theory in which a special node, called the &quot;root&quot; is singled out. A rooted subtree is a rooted tree that is a subtree of another rooted tree. A subtree is a subgraph that is also a tree.]
+The number of subproblems is</p>
+<ol class="opts">
+<li class="correct yoursel">O(n)<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">O(n^2)</li>
+<li class="">O(n^3)</li>
+<li class="">O(2^n)</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>One rooted subtree per vertex (the subtree rooted at that vertex) — n subproblems, not n² or 2ⁿ.</p></div>
+<div class="q"><div class="qhead"><h3>Q22</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Pair counting (i ≤ j); table fill order (increasing length); O(N²) entries vs O(N³) total time.</p>
+<p class="stem">In the Chain Matrix Multiplication Problem, we are given a sequence of N matrices, and we want to multiply them in a way that results in the minimal cost. We saw a dynamic programming approach to solve this problem where the entries of the table are indexed by pairs (i, j) with 0 ≤ i ≤ j ≤ N.
+The number of entries of this table is</p>
+<ol class="opts">
+<li class="correct yoursel">O(N^2)<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">O(N)</li>
+<li class="">O(N^3)</li>
+<li class="">O(N log (N))</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Number of pairs (i, j) with i ≤ j is ~N²/2 = O(N²). (Filling each entry costs O(N), so total time is O(N³) — that is a different question.)</p></div>
+<div class="q"><div class="qhead"><h3>Q25</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Distinct subproblems vs recursion-tree nodes; memoisation; φⁿ growth.</p>
+<p class="stem">Recall the recursive Fibonacci number algorithm from the textbook:
+function fib1(n)
+  if n = 0: return 0
+  if n = 1: return 1
+  return fib1(n − 1) + fib1(n − 2)
+True or False: this algorithm has a polynomial number of subproblems.</p>
+<ol class="opts">
+<li class="correct yoursel">True<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">False</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Distinct subproblems are only fib(0)…fib(n) — n+1 of them, polynomial. The *calls* are exponential (~φⁿ) because the same subproblems are recomputed over and over. This is exactly the DP vs naive-recursion distinction.</p></div>
+<div class="q"><div class="qhead"><h3>Q27</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Unbounded reuse in the recurrence (T[k−wᵢ], not T[i−1][k−wᵢ]); monotonicity from non-negative values; return-value choice.</p>
+<p class="stem">Recall the Knapsack variant in which there are infinitely many copies of each object.
+The input consists of a set of values V[1...n] and weights W[1...n] as well as a capacity K &gt; 0. Your goal is to maximize total value while restricting the total weight to be less than or equal to K. You are allowed to pick multiple copies of the same object.
+Consider the following one dimensional approach: define T[k] to be the max profit attainable with capacity k, for 0 ≤ k ≤ K.
+Answer the following questions.
+A. Which of the following recurrences achieves a working solution for the table defined above? [dropdown — choices listed below]
+B. What is the return of this algorithm? Choose the most efficient answer. [dropdown — choices listed below]
+C. True or False: the entries of this table are non-decreasing. That is, if k &lt; k′ then T[k] ≤ T[k′]. [dropdown — choices listed below]</p>
+<p class="subpart">A. Which of the following recurrences achieves a working solution for the table defined above?</p><ol class="opts">
+<li class="">I. T[k] = max_(j&lt;k) {v_i + T[j]}</li>
+<li class="">II. T[k] = max{v_i + T[k-w_i], T[k]}</li>
+<li class="correct yoursel">III. T[k] = max_(1&lt;=i&lt;=n) {v_i + T[k-w_i], for i such that w_i&lt;=k}<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">IV. T[k] = min_(1&lt;=i&lt;=n) {w_i + T[k-v_i], for i such that v_i&lt;=k}</li>
+</ol>
+<p class="subpart">B. What is the return of this algorithm? Choose the most efficient answer.</p><ol class="opts">
+<li class="">I. max_k T[k]</li>
+<li class="">II. max( the sum of v_i from i=1 to i=n, T[K])</li>
+<li class="correct yoursel">III. T[K]<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">IV. max_(1&lt;= i &lt;=n) T[w_i]</li>
+</ol>
+<p class="subpart">C. True or False: the entries of this table are non-decreasing?</p><ol class="opts">
+<li class="correct yoursel">True<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">False</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Unbounded ⇒ after taking item i you may take it again, so the remainder is T[k−wᵢ] (not a smaller table). T[K] is the answer since T is non-decreasing — extra capacity never hurts (values are non-negative).</p></div>
+<div class="q"><div class="qhead"><h3>Q49</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Problem already in P; polynomial ≠ NP-complete; “a new algorithm” does not change the complexity class.</p>
+<p class="stem">Let us assume that someone successfully, completely correctly, demonstrated that the Chain Matrix Multiplication problem has a solution that runs in O(n^{2026} m^{2026}). Given this assumption, answer the following question:
+Does P=NP?</p>
+<ol class="opts">
+<li class="">Yes.</li>
+<li class="">No.</li>
+<li class="correct yoursel">Unknown, there is not enough information here to determine the answer to that question.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Chain Matrix Multiplication was already known to be in P (O(N³) DP). A new polynomial algorithm for a problem already in P says nothing about NP-complete problems.</p></div>
 <h2>Self-check (click to reveal)</h2>
 <details><summary>fib(5): how many distinct subproblems?</summary><p>6 — fib(0) through fib(5). The recursion tree has many more calls.</p></details>
 <details><summary>Unbounded knapsack: T[k−wᵢ] or T[i−1][k−wᵢ]?</summary><p>T[k−wᵢ] — after taking the item you may take it again.</p></details>
