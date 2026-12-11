@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M8 — 8. Asymptotic Analysis &amp; Polynomial Time (input size)</h1>
-<div class="prio"><b>M8 · Priority 8 — cross-cutting</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<div class="prio"><b>M8 · Priority 8 — cross-cutting</b></div><p class="sub"><b>Full questions + answers.</b> The cumulative final closed on Dec 7, 2026. Answers are my own independent solutions, not a Canvas key — the practice quiz shows no key. Flag anything that disagrees with the course staff's key.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
 <p class="sub">Cross-cutting · what counts as polynomial in the *input size* (log k vs k) · Practice questions: Q14, Q32</p>
 <h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — O-notation, input size / encoding, and polynomial vs exponential. In this category, “what is the input size” is everything.</div>
 <h2>1. Core concepts</h2><ul>
@@ -53,10 +54,38 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>Dominance under constraints</b> — With m ≤ n² and k ≤ 2ⁿ: log m ≤ 2 log n; k can be as small as 1, so O(k) dominates nothing (Q32).</li>
 </ul>
 <h2>2. Mini example</h2><div class="concept"><h3>Mini example — k in binary</h3><p>k is written in binary, so the input size is about log k bits. O(n·k) grows like 2^(log k) — exponential in the input size. O(n log k) is polynomial. The difference between “k” and “log k” is the whole category.</p></div>
-<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<h2>3. Supplementary concepts per problem</h2><table class="plain"><tr><th>Q</th><th>Supplementary concept</th></tr>
 <tr><td>Q14</td><td>Binary encoding; |E|^log₂k = k^log₂|E|; pseudo-polynomial; “log²k would be polynomial, but that is not the option”.</td></tr>
 <tr><td>Q32</td><td>Bounding under constraints (m ≤ n² ⇒ log m ≤ 2 log n; k ≥ 1); dominance means asymptotically ≥.</td></tr>
 </table>
+<h2>4. Full problems (unabridged) + reasoning</h2>
+<div class="q"><div class="qhead"><h3>Q14</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Binary encoding; |E|^log₂k = k^log₂|E|; pseudo-polynomial; “log²k would be polynomial, but that is not the option”.</p>
+<p class="stem">A problem takes a graph G = (V, E) and a positive integer k as input. We are given the constraint |V| ≤ k.
+Select all of the following which are polynomial in terms of the input size.</p>
+<ol class="opts">
+<li class="correct yoursel">O(|E| log k)<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">O(|V| |E|)<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">O(|E| + k)</li>
+<li class="">O(|E|^{log_2 k})</li>
+<li class="">O(|V|^k)</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>CORRECTED (see the note at the top): the 4th option is O(|E|^{log₂k}), not O(|E| log²k). |E|^{log₂k} = k^{log₂|E|} is exponential in log k — the input-size contribution of k — so it is NOT polynomial, and you were right to leave it out. The input size counts k in binary (log k bits), so k itself is exponential in the input size: O(|E|+k) and O(|V|^k) are pseudo-polynomial, not polynomial. Only O(|E| log k) and O(|V||E|) are polynomial.</p></div>
+<div class="q"><div class="qhead"><h3>Q32</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Bounding under constraints (m ≤ n² ⇒ log m ≤ 2 log n; k ≥ 1); dominance means asymptotically ≥.</p>
+<p class="stem">Consider a problem P that takes as input an array of size n, an array of size m, and a positive value k. Furthermore, the following constraints apply:
+1 ≤ n
+1 ≤ m ≤ n^2
+1 ≤ k ≤ 2^n
+Which of the following statements are true? Select all that apply.</p>
+<ol class="opts">
+<li class="">O(k) dominates O(mn log k).</li>
+<li class="">O(k) dominates O(2^n).</li>
+<li class="">O(log m) dominates O(log n).</li>
+<li class="correct yoursel">O(n log n) dominates O(log m).<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">O(m+n) dominates O(n).<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>log m ≤ 2 log n ≤ n log n, and m+n ≥ n. The others fail: k can be as small as 1, so O(k) dominates neither O(mn log k) (up to n⁴) nor O(2ⁿ); and log m can be 0 (m=1), so it does not dominate log n.</p></div>
 <h2>Self-check (click to reveal)</h2>
 <details><summary>What is the input size of an integer k?</summary><p>About log k bits (binary encoding).</p></details>
 <details><summary>Is O(|E|^log₂k) polynomial in the input size?</summary><p>No: |E|^log₂k = k^log₂|E|, exponential in log k.</p></details>
