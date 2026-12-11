@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M2 — 2. Divide &amp; Conquer, Recurrences, FFT &amp; Selection</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M2 — 2. Divide &amp; Conquer, Recurrences, FFT &amp; Selection</h1>
+<div class="prio"><b>M2 · Priority 5 — 3 weeks of lectures (W3–4, 14)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<p class="sub">Weeks 3–4, 14 · DC1–DC5 · recurrences / Master Theorem, fast multiplication, FastSelect, FFT · Practice questions: Q1, Q7, Q8, Q9, Q10, Q15, Q18, Q26, Q50, Q51</p>
+<h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — How to read a recurrence, O-notation, and the Master Theorem&#x27;s preconditions (a ≥ 1, b &gt; 1, the shape of f(n)). The Master Theorem cannot be applied without them.</div>
+<h2>1. Core concepts</h2><ul>
+<li><b>Master Theorem</b> — Compare f(n) with n^(log_b a) — three cases (Q1: Dario O(n²) vs Oliver O(n log n); Q10: Alt 1 O(n^log₄5), Alt 2 O(n² log n)).</li>
+<li><b>Recurrence tree</b> — At level k there are a^k subproblems of size n/b^k (Q26: level 2 has size n/3² = n/9).</li>
+<li><b>Binary-search paradigm</b> — “The answer must be on one side” — a monotonicity / existence argument (Q8 local max; Q15: a decreasing array needs only reversed indexing, no physical reverse).</li>
+<li><b>Merge-sort augmentation</b> — When taking from the right half, add the number of elements remaining on the left (Q18 inversion counting).</li>
+<li><b>Value-range sorting</b> — If values are in a range of size O(n), counting sort runs in O(n). The Ω(n log n) comparison lower bound only applies with unrestricted values (Q7).</li>
+<li><b>FFT</b> — Product degree 6 → at least 7 points, and N must be a power of 2 (Q9: only 8 and 32 are valid).</li>
+<li><b>Median-of-medians</b> — Group sizes 5 and 7 are both linear, 3 is not (Q50). Good pivot: |A &lt; p| ≤ 3n/4 and |A &gt; p| ≤ 3n/4 (Q51: with n = 8, even the extremes pass, 6 ≤ 6).</li>
+</ul>
+<h2>2. Mini example</h2><div class="concept"><h3>Mini example — Master Theorem in one line</h3><p>T(n) = 2T(n/2) + O(n) (merge sort): log₂2 = 1 = degree of f → case 2 → O(n log n). T(n) = 3T(n/2) + O(n): log₂3 ≈ 1.58 &gt; 1 → case 1 → O(n^1.58).</p></div>
+<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<tr><td>Q1</td><td>Master Theorem cases; comparing O(n²) vs O(n log n).</td></tr>
+<tr><td>Q7</td><td>Counting sort; value range vs n; scope of the comparison-sort lower bound.</td></tr>
+<tr><td>Q8</td><td>Existence argument (the global max is a local max); binary-search invariant (the larger-neighbour side contains a local max).</td></tr>
+<tr><td>Q9</td><td>Degree of the product; number of points needed for interpolation; FFT power-of-2 requirement vs general DFT.</td></tr>
+<tr><td>Q10</td><td>Master Theorem with f(n) = √n (log₄5 &gt; 1/2); the log-factor case with f(n) = n².</td></tr>
+<tr><td>Q15</td><td>Index mapping for a decreasing array; kth element of two sorted arrays; distinctness is irrelevant.</td></tr>
+<tr><td>Q18</td><td>Merge-step counting invariant; why counting position mismatches fails; O(n log n).</td></tr>
+<tr><td>Q26</td><td>Recurrence-tree level definition (k = 0 is the root); level-k size n/3^k, count 2^k.</td></tr>
+<tr><td>Q50</td><td>Median-of-medians guarantee calculation (groups of 7: at least 2n/7 below the median-of-medians, at most 5n/7 above).</td></tr>
+<tr><td>Q51</td><td>Counting |A&lt;p| and |A&gt;p| with duplicates; the 3n/4 threshold.</td></tr>
+</table>
+<h2>Self-check (click to reveal)</h2>
+<details><summary>T(n) = 4T(n/2) + O(n). Which Master case?</summary><p>Case 1: log₂4 = 2 &gt; 1, so T(n) = Θ(n²).</p></details>
+<details><summary>FFT: the product has degree 4. How many points, at least?</summary><p>5 points for interpolation — and N must be a power of 2, so 8.</p></details>
+<details><summary>Median-of-medians with groups of 3 — linear?</summary><p>No. Groups of 5 and 7 give linear time; groups of 3 do not.</p></details>
+<hr><p class="sub">Built from the Fall 2026 CS 6515 practice cumulative final (Weeks 1–14). Personal study notes, not affiliated with Georgia Tech.</p>
+</body></html>
