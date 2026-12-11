@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M7 — 7. Linear Programming, Duality &amp; Approximation</h1>
-<div class="prio"><b>M7 · Priority 2 — 3 weeks of lectures (W11–13)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<div class="prio"><b>M7 · Priority 2 — 3 weeks of lectures (W11–13)</b></div><p class="sub"><b>Full questions + answers.</b> The cumulative final closed on Dec 7, 2026. Answers are my own independent solutions, not a Canvas key — the practice quiz shows no key. Flag anything that disagrees with the course staff's key.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
 <p class="sub">Weeks 11–13 · LP1–LP4 · weak/strong duality, LP in P, Max-SAT 7/8-approximation · Practice questions: Q3, Q30, Q38, Q41, Q47</p>
 <h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — LP standard form (max cᵀx s.t. Ax ≤ b, x ≥ 0), feasible region, objective function, and how to build the dual. Derive the dual from the standard form; do not memorise it.</div>
 <h2>1. Core concepts</h2><ul>
@@ -57,13 +58,76 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>LP modelling: meaning of variables first</b> — If α, β, γ count panels, revenue is 150α + 100β + 50γ — not silicon usage (20α+…) or panel count (10α+…) (Q41).</li>
 </ul>
 <h2>2. Mini example</h2><div class="concept"><h3>Mini example — dual, checked both sides</h3><p>Primal: max 3x₁ + 2x₂ s.t. x₁ + x₂ ≤ 5, x₁, x₂ ≥ 0. Dual: min 5y s.t. y ≥ 3, y ≥ 2, y ≥ 0 → y = 3, value 15. Primal optimum: x₁ = 5, x₂ = 0 → 15. Equal — strong duality, as it must be.</p></div>
-<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<h2>3. Supplementary concepts per problem</h2><table class="plain"><tr><th>Q</th><th>Supplementary concept</th></tr>
 <tr><td>Q3</td><td>Feasibility + boundedness as preconditions of strong duality; weak duality gives only an inequality.</td></tr>
 <tr><td>Q30</td><td>Dual feasible region; Aᵀ vs A (transpose / dimensions); weak duality as a bound on the primal.</td></tr>
 <tr><td>Q38</td><td>Vertex / boundary optimum; unbounded region + bounded objective (max −x, x ≥ 0); weak duality ≠ optimality certificate.</td></tr>
 <tr><td>Q41</td><td>Variable semantics; revenue vs resource vs count; proportionality / scaling assumption.</td></tr>
 <tr><td>Q47</td><td>Ellipsoid / interior-point (LP ∈ P); ILP decision is NP-complete; ILP → SAT; randomised 7/8 + derandomisation, Håstad optimality.</td></tr>
 </table>
+<h2>4. Full problems (unabridged) + reasoning</h2>
+<div class="q"><div class="qhead"><h3>Q3</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Feasibility + boundedness as preconditions of strong duality; weak duality gives only an inequality.</p>
+<p class="stem">Consider the following LP instance
+max c^T x s. t.: A x ≤ b x ≥ 0
+You are told this problem is feasible, with optimal finite value equal to v^∗ = c^T x^∗
+What can you infer about the dual LP?</p>
+<ol class="opts">
+<li class="correct yoursel">The Dual LP has optimal value equal to v^∗, due to Strong Duality.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">The dual LP has optimal value strictly less than v^∗, due to Weak Duality.</li>
+<li class="">The Dual LP may be infeasible.</li>
+<li class="">The Dual LP may be unbounded.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Feasible primal + finite optimum ⇒ the dual is feasible and attains the same value (Strong Duality). Weak duality alone would only give dual ≥ primal.</p></div>
+<div class="q"><div class="qhead"><h3>Q30</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Dual feasible region; Aᵀ vs A (transpose / dimensions); weak duality as a bound on the primal.</p>
+<p class="stem">You are given a feasible LP of the form
+max c^T x subject to: A x ≤ b x ≥ 0
+Let x^∗ be a vector in the feasible region. You are also given a vector y^∗ Unknown node type: span Unknown node type: span Unknown node type: em</p>
+<p class="note">Note on the source: the saved Canvas page itself corrupts the definition of y* — it shows “Unknown node type: span / span / em” (a MathJax error) instead of the words after “You are also given a vector y*”. The exact wording cannot be recovered from the file. From the answer choices (cᵀx* ≤ bᵀy*, “the dual minimises bᵀy”, Aᵀy ≥ c), y* is taken here to be a vector in the feasible region of the dual LP; the grading above rests on that reading, so treat Q30's verdict as conditional on it.</p>
+<ol class="opts">
+<li class="correct yoursel">c^T x^∗ ≤ b^T y^∗<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">The dual minimizes the linear function b^T y<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">A y ≥ c</li>
+<li class="">The primal LP is unbounded</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Weak duality: any primal-feasible x* and dual-feasible y* satisfy cᵀx* ≤ bᵀy*, which also bounds the primal — so it cannot be unbounded. The dual of max{cᵀx : Ax ≤ b, x ≥ 0} is min{bᵀy : Aᵀy ≥ c, y ≥ 0}; 'Ay ≥ c' has the wrong transpose (and usually the wrong dimensions).</p></div>
+<div class="q"><div class="qhead"><h3>Q38</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Vertex / boundary optimum; unbounded region + bounded objective (max −x, x ≥ 0); weak duality ≠ optimality certificate.</p>
+<p class="stem">Which of the following statements are true? Select all that apply.</p>
+<ol class="opts">
+<li class="correct yoursel">A bounded LP problem always attains its optimal value at a boundary point of the feasible region<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">An LP problem with an unbounded feasible region can have bounded objective function<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">If the dual LP is unbounded then the primal LP is infeasible<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Let x^∗ be a point on the feasible region of a bounded LP problem such that c^T x^∗ ≤ b^T y for all y in the feasible region of the dual LP. Then x^∗ is the optimal of the primal LP.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>The 4th option is a trap: cᵀx* ≤ bᵀy for *all* dual-feasible y is just weak duality — it holds for *every* primal-feasible x*, optimal or not, so it cannot certify optimality. (Optimality would need equality with some dual-feasible y*.)</p></div>
+<div class="q"><div class="qhead"><h3>Q41</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Variable semantics; revenue vs resource vs count; proportionality / scaling assumption.</p>
+<p class="stem">GreenTech, a company specializing in renewable energy solutions, is setting up a new manufacturing unit for solar panels. The unit has three different types of production lines: Alpha, Beta, and Gamma. Each line uses a different amount of silicon and produces different quantities and qualities of solar panels, which affects their selling price.
+• The Alpha line uses 20 kg of silicon to produce 10 solar panels, each selling for $150.
+• The Beta line uses 12 kg of silicon to produce 8 solar panels, each selling for $100.
+• The Gamma line uses 6 kg of silicon to produce 12 solar panels, each selling for $50.
+Due to supply chain issues, GreenTech can only secure 300 kg of silicon per month. Furthermore, the company participates in an energy efficiency program that requires the Gamma line, which is less energy-efficient, to use no more than 20% of the total silicon supply.
+Consider a linear program which determines the number of individual panels of each line to produce to maximize monthly revenue. For simplicity, assume that production of each line can be scaled proportionally based on the amount of silicon used (producing partial panels is allowed)
+Which of the following linear functions represents the monthly revenue of GreenTech?</p>
+<ol class="opts">
+<li class="correct yoursel">150 α + 100 β + 50 γ<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">20 α + 12 β + 6 γ</li>
+<li class="">10 α + 8 β + 12 γ</li>
+<li class="">α + β + γ</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Revenue per panel × number of panels: 150 per Alpha panel, 100 per Beta, 50 per Gamma. 20α+12β+6γ is the *silicon* used (if α, β, γ counted runs), and 10α+8β+12γ is the panel count — both are different quantities, not revenue.</p></div>
+<div class="q"><div class="qhead"><h3>Q47</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Ellipsoid / interior-point (LP ∈ P); ILP decision is NP-complete; ILP → SAT; randomised 7/8 + derandomisation, Håstad optimality.</p>
+<p class="stem">Select all statements that are true:</p>
+<ol class="opts">
+<li class="correct yoursel">The LINEAR PROGRAMMING problem is in the class P.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">The INTEGER LINEAR PROGRAMMING problem is NP-hard.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">If we are given a polynomial running time algorithm that solves SAT, then we can solve the INTEGER LINEAR PROGRAMMING problem in polynomial time.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">There exists a 7/8−approximation algorithm for Max-Exact-3-SAT.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>LP ∈ P (ellipsoid / interior-point). ILP is NP-hard (and NP-complete as a decision problem). ILP ∈ NP, so ILP → SAT; a poly SAT solver then solves ILP in poly time. Random assignment satisfies 7/8 of exact-3-SAT clauses in expectation — the 7/8-approximation (and it is optimal, by Håstad).</p></div>
 <h2>Self-check (click to reveal)</h2>
 <details><summary>What is the dual of max{cᵀx : Ax ≤ b, x ≥ 0}?</summary><p>min{bᵀy : Aᵀy ≥ c, y ≥ 0}. Note the transpose: Aᵀy, not Ay.</p></details>
 <details><summary>The dual is unbounded. What about the primal?</summary><p>The primal is infeasible (weak duality: a feasible primal would bound the dual).</p></details>
