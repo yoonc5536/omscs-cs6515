@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M7 — 7. Linear Programming, Duality &amp; Approximation</h1>
-<div class="prio"><b>M7 · 2순위 — 강의 3주 (W11–13)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<div class="prio"><b>M7 · 2순위 — 강의 3주 (W11–13)</b></div><p class="sub"><b>문제 전문 + 정답 포함.</b> 본고사는 2026년 12월 7일에 마감됐다. 정답은 Canvas 키가 아니라 내 독립 풀이이다 — practice quiz에는 정답이 표시되지 않는다. 교수진의 키와 다르면 알려달라.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
 <p class="sub">Weeks 11–13 · LP1–LP4 · Practice 문제: Q3, Q30, Q38, Q41, Q47</p>
 <h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: LP 표준형(max cᵀx s.t. Ax ≤ b, x ≥ 0), feasible region, 목적함수, dual을 구성하는 법. Dual 형태를 외우지 말고 표준형에서 유도하는 순서를 먼저 익힌다.</div>
 <h2>1. 핵심 개념</h2><ul>
@@ -56,13 +57,81 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>LP 모델링</b>: 변수의 의미가 먼저다. α, β, γ가 &quot;패널 수&quot;면 수익은 150α + 100β + 50γ, 실리콘 사용량(20α+…)이나 패널 개수(10α+…)가 아니다 (Q41)</li>
 </ul>
 <h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — dual, 양쪽에서 확인</h3><p>Primal: max 3x₁ + 2x₂, s.t. x₁ + x₂ ≤ 5, x₁, x₂ ≥ 0. Dual: min 5y, s.t. y ≥ 3, y ≥ 2, y ≥ 0 → y = 3, 값 15. Primal 최적값: x₁ = 5, x₂ = 0 → 15. 같다 — strong duality대로다.</p></div>
-<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<h2>3. 문제별 보강 개념</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
 <tr><td>Q3</td><td>Feasibility + boundedness가 strong duality의 전제; weak duality는 부등식만 제공</td></tr>
 <tr><td>Q30</td><td>Dual feasible region; Aᵀ vs A (transpose/차원); weak duality가 primal의 상한이 됨</td></tr>
 <tr><td>Q38</td><td>Vertex/boundary 최적점; unbounded region + bounded objective 예시 (max −x, x≥0); weak duality ≠ 최적성 증명</td></tr>
 <tr><td>Q41</td><td>변수 의미 (semantics); 수익 vs 자원 vs 개수; 비례/스케일 가정</td></tr>
 <tr><td>Q47</td><td>Ellipsoid / interior-point (LP ∈ P); ILP 판정 문제의 NP-complete성; ILP → SAT; 무작위 7/8 + derandomisation, Håstad 최적성</td></tr>
 </table>
+<h2>4. 문제 전문 (축약 없음) + 리즈닝</h2>
+<div class="q"><div class="qhead"><h3>Q3</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Feasibility + boundedness가 strong duality의 전제; weak duality는 부등식만 제공</p>
+<p class="stem">Consider the following LP instance
+max c^T x s. t.: A x ≤ b x ≥ 0
+You are told this problem is feasible, with optimal finite value equal to v^∗ = c^T x^∗
+What can you infer about the dual LP?</p>
+<ol class="opts">
+<li class="correct yoursel">The Dual LP has optimal value equal to v^∗, due to Strong Duality.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">The dual LP has optimal value strictly less than v^∗, due to Weak Duality.</li>
+<li class="">The Dual LP may be infeasible.</li>
+<li class="">The Dual LP may be unbounded.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> Primal이 feasible하고 최적값이 유한하면 dual도 feasible하고 같은 값을 달성한다 (Strong Duality)</p>
+<p class="why"><span class="lbl">이유</span><br>Primal이 feasible하고 최적값이 유한하면 dual도 feasible하고 같은 값을 달성한다(Strong Duality). Weak duality만으로는 dual ≥ primal까지만 알 수 있다.</p></div>
+<div class="q"><div class="qhead"><h3>Q30</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Dual feasible region; Aᵀ vs A (transpose/차원); weak duality가 primal의 상한이 됨</p>
+<p class="stem">You are given a feasible LP of the form
+max c^T x subject to: A x ≤ b x ≥ 0
+Let x^∗ be a vector in the feasible region. You are also given a vector y^∗ Unknown node type: span Unknown node type: span Unknown node type: em</p>
+<p class="note">출처 노트: 저장된 Canvas 페이지 자체에서 y*의 정의가 깨져 있다 — “You are also given a vector y*” 뒤에 단어가 아니라 “Unknown node type: span / span / em”(MathJax 오류)이 표시된다. 파일에서는 정확한 문구를 복원할 수 없다. 선택지(cᵀx* ≤ bᵀy*, “dual은 bᵀy 최소화”, Aᵀy ≥ c)로 볼 때 y*는 dual LP의 feasible region에 있는 벡터로 이해되며, 위 채점은 그 해석에 따른 것이니 Q30 판정은 조건부로 볼 것.</p>
+<ol class="opts">
+<li class="correct yoursel">c^T x^∗ ≤ b^T y^∗<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">The dual minimizes the linear function b^T y<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">A y ≥ c</li>
+<li class="">The primal LP is unbounded</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> cᵀx\* ≤ bᵀy\* (weak duality)는 primal을 bound하므로 primal은 unbounded일 수 없다. Dual 제약은 Aᵀy ≥ c이다. (y\* 정의는 원본 페이지에서 깨져 있어 조건부 판정 — grouped 파일의 Q30 노트 참조)</p>
+<p class="why"><span class="lbl">이유</span><br>Weak duality: primal feasible x*와 dual feasible y*는 cᵀx* ≤ bᵀy*를 만족하고, 이는 primal을 bound하므로 primal은 unbounded일 수 없다. max{cᵀx : Ax ≤ b, x ≥ 0}의 dual은 min{bᵀy : Aᵀy ≥ c, y ≥ 0}이다. 'Ay ≥ c'는 transpose가 틀렸다(차원도 보통 맞지 않는다).</p></div>
+<div class="q"><div class="qhead"><h3>Q38</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Vertex/boundary 최적점; unbounded region + bounded objective 예시 (max −x, x≥0); weak duality ≠ 최적성 증명</p>
+<p class="stem">Which of the following statements are true? Select all that apply.</p>
+<ol class="opts">
+<li class="correct yoursel">A bounded LP problem always attains its optimal value at a boundary point of the feasible region<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">An LP problem with an unbounded feasible region can have bounded objective function<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">If the dual LP is unbounded then the primal LP is infeasible<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Let x^∗ be a point on the feasible region of a bounded LP problem such that c^T x^∗ ≤ b^T y for all y in the feasible region of the dual LP. Then x^∗ is the optimal of the primal LP.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 4번 옵션은 함정: 모든 dual feasible y에 대해 cᵀx\* ≤ bᵀy인 것은 weak duality일 뿐, 모든 primal feasible x\*에 대해 성립하므로 최적성을 증명하지 못한다</p>
+<p class="why"><span class="lbl">이유</span><br>4번 옵션은 함정: 모든 dual feasible y에 대해 cᵀx* ≤ bᵀy인 것은 weak duality일 뿐 — 최적 여부에 관계없이 *모든* primal feasible x*에 대해 성립하므로 최적성을 증명하지 못한다. (최적성에는 어떤 dual feasible y*와의 등식이 필요하다.)</p></div>
+<div class="q"><div class="qhead"><h3>Q41</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 변수 의미 (semantics); 수익 vs 자원 vs 개수; 비례/스케일 가정</p>
+<p class="stem">GreenTech, a company specializing in renewable energy solutions, is setting up a new manufacturing unit for solar panels. The unit has three different types of production lines: Alpha, Beta, and Gamma. Each line uses a different amount of silicon and produces different quantities and qualities of solar panels, which affects their selling price.
+• The Alpha line uses 20 kg of silicon to produce 10 solar panels, each selling for $150.
+• The Beta line uses 12 kg of silicon to produce 8 solar panels, each selling for $100.
+• The Gamma line uses 6 kg of silicon to produce 12 solar panels, each selling for $50.
+Due to supply chain issues, GreenTech can only secure 300 kg of silicon per month. Furthermore, the company participates in an energy efficiency program that requires the Gamma line, which is less energy-efficient, to use no more than 20% of the total silicon supply.
+Consider a linear program which determines the number of individual panels of each line to produce to maximize monthly revenue. For simplicity, assume that production of each line can be scaled proportionally based on the amount of silicon used (producing partial panels is allowed)
+Which of the following linear functions represents the monthly revenue of GreenTech?</p>
+<ol class="opts">
+<li class="correct yoursel">150 α + 100 β + 50 γ<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">20 α + 12 β + 6 γ</li>
+<li class="">10 α + 8 β + 12 γ</li>
+<li class="">α + β + γ</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 패널당 가격 × 패널 수: 150α+100β+50γ. 20α+…은 실리콘 사용량, 10α+…은 패널 개수 — 둘 다 수익이 아니다</p>
+<p class="why"><span class="lbl">이유</span><br>패널당 가격 × 패널 수: Alpha 장당 $150, Beta $100, Gamma $50. 20α+12β+6γ은 *실리콘* 사용량이고, 10α+8β+12γ는 패널 개수 — 둘 다 수익이 아니다.</p></div>
+<div class="q"><div class="qhead"><h3>Q47</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Ellipsoid / interior-point (LP ∈ P); ILP 판정 문제의 NP-complete성; ILP → SAT; 무작위 7/8 + derandomisation, Håstad 최적성</p>
+<p class="stem">Select all statements that are true:</p>
+<ol class="opts">
+<li class="correct yoursel">The LINEAR PROGRAMMING problem is in the class P.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">The INTEGER LINEAR PROGRAMMING problem is NP-hard.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">If we are given a polynomial running time algorithm that solves SAT, then we can solve the INTEGER LINEAR PROGRAMMING problem in polynomial time.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">There exists a 7/8−approximation algorithm for Max-Exact-3-SAT.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> LP ∈ P. ILP ∈ NP이므로 ILP → SAT, poly SAT solver가 있으면 ILP도 poly 시간. 무작위 할당은 절의 7/8을 기대값으로 만족</p>
+<p class="why"><span class="lbl">이유</span><br>LP ∈ P (ellipsoid/interior-point). ILP는 NP-hard(판정 문제로는 NP-complete). ILP ∈ NP이므로 ILP → SAT; poly SAT solver가 있으면 ILP도 poly 시간에 풀린다. 무작위 할당은 exact-3-SAT 절의 7/8을 기대값으로 만족 — 7/8-근사(Håstad에 의해 최적).</p></div>
 <h2>셀프체크 (클릭하면 답이 보인다)</h2>
 <details><summary>max{cᵀx : Ax ≤ b, x ≥ 0}의 dual은?</summary><p>min{bᵀy : Aᵀy ≥ c, y ≥ 0}. Transpose에 주의: Aᵀy이지 Ay가 아니다.</p></details>
 <details><summary>Dual이 unbounded이다. Primal은?</summary><p>Primal은 infeasible이다 (weak duality: primal이 feasible하면 dual을 bound한다).</p></details>
