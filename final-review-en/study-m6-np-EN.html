@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M6 — 6. NP, Reductions, P vs NP &amp; Undecidability</h1>
-<div class="prio"><b>M6 · Priority 1 — 2 weeks of lectures (W10, 12)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<div class="prio"><b>M6 · Priority 1 — 2 weeks of lectures (W10, 12)</b></div><p class="sub"><b>Full questions + answers.</b> The cumulative final closed on Dec 7, 2026. Answers are my own independent solutions, not a Canvas key — the practice quiz shows no key. Flag anything that disagrees with the course staff's key.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
 <p class="sub">Weeks 10, 12 · NP1–NP5 · NP membership, reductions, NP-completeness, Halting Problem · Practice questions: Q4, Q5, Q6, Q16, Q19, Q21, Q24, Q33, Q36, Q43, Q44, Q46</p>
 <h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — Decision problem, verifier / certificate, polynomial time, and what a reduction A → B means. Without these four, no NP statement can be judged.</div>
 <h2>1. Core concepts</h2><ul>
@@ -59,7 +60,7 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>The word “known”</b> — “Known” means proven. Shortest path is in P, but “known not NP-hard” would need a proof of P ≠ NP (Q46).</li>
 </ul>
 <h2>2. Mini example</h2><div class="concept"><h3>Mini example — the Q6 pattern</h3><p>A is NP-complete, A → B in polynomial time, and B ∈ NP. Is B NP-complete? Yes: hardness flows A → B, so B is NP-hard; B ∈ NP was given; NP-hard + in NP = NP-complete. This is exactly the option missed in Q6.</p></div>
-<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<h2>3. Supplementary concepts per problem</h2><table class="plain"><tr><th>Q</th><th>Supplementary concept</th></tr>
 <tr><td>Q4</td><td>Decision vs optimisation; verifier for the decision version; maximality is not verifiable in poly time.</td></tr>
 <tr><td>Q5</td><td>Definition of NP-hard (reduction from an NP-complete problem); hardness only, no membership transferred.</td></tr>
 <tr><td>Q6</td><td>NP-completeness test (NP-hard + in NP); transitivity; MST ∈ P.</td></tr>
@@ -73,6 +74,149 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <tr><td>Q44</td><td>Transitivity chain A → B → C; P ⊆ NP; NP-hard via an NP-complete reduction; unknown membership of C.</td></tr>
 <tr><td>Q46</td><td>Shortest-path algorithms (Dijkstra / Bellman–Ford); “an NP-hard problem in P ⇔ P = NP”.</td></tr>
 </table>
+<h2>4. Full problems (unabridged) + reasoning</h2>
+<div class="q"><div class="qhead"><h3>Q4</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Decision vs optimisation; verifier for the decision version; maximality is not verifiable in poly time.</p>
+<p class="stem">Consider the problem of finding the largest Independent Set:
+Input: an undirected graph G=(V,E)
+Output: an independent set of G of maximal size.
+True or False: The Largest Independent Set Problem is known to be in the class NP.</p>
+<ol class="opts">
+<li class="">True</li>
+<li class="correct yoursel">False<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>NP is a class of *decision* problems. The optimisation version asks for a maximum set; the decision version ('is there an independent set of size ≥ k?') is NP-complete, but the optimisation problem itself is not in NP — verifying maximality is not a polynomial certificate check.</p></div>
+<div class="q"><div class="qhead"><h3>Q5</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Definition of NP-hard (reduction from an NP-complete problem); hardness only, no membership transferred.</p>
+<p class="stem">Suppose there is some problem A and we have seen a polynomial time reduction from SAT to A. Select exactly one option that must be true.</p>
+<ol class="opts">
+<li class="correct yoursel">A is known to be in the class NP-hard.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">A is known to be in the class NP-complete.</li>
+<li class="">A is known to be in the class NP.</li>
+<li class="">None of the options must be true.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>SAT is NP-complete, so SAT → A (poly) makes A at least as hard as every NP problem: A is NP-hard. A need not be in NP (hence need not be NP-complete) — the reduction only transfers hardness, not membership.</p></div>
+<div class="q"><div class="qhead"><h3>Q6</h3><span class="badge partial">◐ Partial — one true option missed</span></div>
+<p class="supp"><b>Supplementary concept:</b> NP-completeness test (NP-hard + in NP); transitivity; MST ∈ P.</p>
+<p class="stem">Let A, B be two problems in the class NP. Let I be an input to problem A, and let S be a candidate solution for this input. Finally, denote by MST the problem that takes as input, an undirected, weighted graph and output a minimum spanning tree, if such a tree exists, or outputs False otherwise.
+Check ALL true statements:</p>
+<ol class="opts">
+<li class="correct">If A is NP-complete and A -&gt; B, then B is also NP-Complete<span class="tag c">✓ Correct</span><span class="tag missed">Missed</span></li>
+<li class="correct yoursel">MST is in the class P.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">It is possible to verify in polynomial time if S is a valid solution to problem A for the input I.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">If A is NP-complete and A -&gt; MST, then P=NP.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>This is the one to re-learn. (i) is true: A NP-complete means every NP problem reduces to A; A → B and transitivity give every NP problem reduces to B, so B is NP-hard — and B ∈ NP is given, so B is NP-complete. The reduction direction is the whole point: hardness flows *along* the arrow, membership flows *backwards*. (ii)–(iv) as you answered are all correct.</p></div>
+<div class="q"><div class="qhead"><h3>Q16</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Composing a reduction with a verifier (membership flows backwards).</p>
+<p class="stem">Reduction Theory: Consider problem A and problem B, where A -&gt; B, and B is known to be in NP.
+1. A is known to be in P.
+2. A is known to be in NP.
+3. A is known to be NP Complete.
+4. B is known to be in P.
+Which statements are true?</p>
+<ol class="opts">
+<li class="">1, 2, and 4</li>
+<li class="correct yoursel">2 only<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">2 and 3</li>
+<li class="">2, 3, and 4</li>
+<li class="">None of the statements are true.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Membership flows backwards along a poly reduction: to verify A, reduce the instance to B and use B's verifier. Nothing is known about A ∈ P, A being NP-complete, or B ∈ P.</p></div>
+<div class="q"><div class="qhead"><h3>Q19</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> NP membership + exponential lower bound ⇒ separation; hypothetical — no such proof exists in reality.</p>
+<p class="stem">Head TA Tim has been working on a problem Q. He correctly proved the following two statements: (1) There exists a verifier for Q that runs in polynomial time.(2) Every algorithm that solves the problem Q runs in time greater or equal to 2^n, where n is the input size.
+Which of the following can we conclude from Tim&#x27;s work?</p>
+<ol class="opts">
+<li class="">P is equal to NP.</li>
+<li class="correct yoursel">P is not equal to NP.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Nothing new can be concluded about the relation between P and NP.</li>
+<li class="">NP is equal to NP-hard.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>(1) says Q ∈ NP; (2) says Q ∉ P. A problem in NP but not in P separates the classes — so P ≠ NP. (In reality nobody has proved (2) for any NP problem; the question is about what *would* follow.)</p></div>
+<div class="q"><div class="qhead"><h3>Q21</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Arrow direction; “a poly algorithm for B” says nothing about A.</p>
+<p class="stem">Let A, B, C be problems such that:
+• There exists a reduction from A to C.
+• There exists a reduction from B to C.
+• A is known to be in the class NP-hard.
+True or False: The existence of a polynomial time algorithm that solves problem B would imply that P=NP.</p>
+<ol class="opts">
+<li class="">True</li>
+<li class="correct yoursel">False<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>B → C only says C is at least as hard as B. A poly algorithm for B says nothing about A (or C): the arrows point *into* C, and hardness does not flow backwards. P = NP would follow from a poly algorithm for A, not for B.</p></div>
+<div class="q"><div class="qhead"><h3>Q24</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Clause splitting construction; equisatisfiability vs logical equivalence.</p>
+<p class="stem">Recall the reduction from SAT to 3-SAT by transforming each clause of an input of SAT into new clauses with at most three literals. If we apply the transformation covered in the lectures to the clause:
+x₁ ∨ ¬x₂ ∨ x₃ ∨ x₄ ∨ ¬x₅ ∨ ¬x₆
+we need to introduce</p>
+<ol class="opts">
+<li class="correct yoursel">Three new variables.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Four new variables.</li>
+<li class="">Two new variables.</li>
+<li class="">No new variables! We can break it into two clauses with three literals each.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>A clause with k literals needs k − 3 new variables: 6 − 3 = 3, giving 4 clauses of ≤ 3 literals, e.g. (x₁∨¬x₂∨y₁) ∧ (¬y₁∨x₃∨y₂) ∧ (¬y₂∨x₄∨y₃) ∧ (¬y₃∨¬x₅∨¬x₆).</p></div>
+<div class="q"><div class="qhead"><h3>Q33</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Degree bound ⇒ clique-size bound; enumeration cost (constant per vertex); P vs NP-complete, conditional.</p>
+<p class="stem">Consider the Clique-6515 problem:
+Input: an undirected graph G=(V,E) such that every vertex has degree at most 6515.
+Output: a clique of maximal size.
+Check ALL true statements</p>
+<ol class="opts">
+<li class="correct yoursel">Clique-6515 belongs to the class P.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">Clique-6515 belongs to the class NP.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Clique-6515 belongs to the class NP-complete.</li>
+<li class="">Clique-6515 belongs to the class NP-hard.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>A clique has size at most degree + 1 ≤ 6516, a constant. For each vertex, enumerate subsets of its (≤ 6515) neighbours — a constant amount of work per vertex, so polynomial in n (with an astronomically large constant). In P ⇒ in NP; NP-complete / NP-hard would imply P = NP.</p></div>
+<div class="q"><div class="qhead"><h3>Q36</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Undecidability of Halting; undecidability flows along → only; a decidable problem can reduce to an undecidable one.</p>
+<p class="stem">Consider problem A, problem B, and problem C, where A -&gt; B, and B -&gt; C, and C is the Halting Problem.
+Which of the following are true?</p>
+<ol class="opts">
+<li class="">A must be undecidable.</li>
+<li class="">B must be undecidable.</li>
+<li class="correct yoursel">C is undecidable.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">We cannot make any of these determinations about A, B, and C without more information.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Halting is undecidable — that is a known fact about C itself. But A and B need not be undecidable: a reduction A → C only says C is at least as hard as A, and a decidable problem can reduce to an undecidable one. So 'we cannot make any determinations' is also false — we *can* determine C.</p></div>
+<div class="q"><div class="qhead"><h3>Q43</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Special case b = a(a−1)/2; generalisation direction (Clique ⊆ Dense Subgraph).</p>
+<p class="stem">Consider the Dense Subgraph Problem:
+Input: undirected graph G, and natural numbers a, b.
+Output: a subgraph H of G with exactly a vertices and b edges.
+The Dense Subgraph Problem can be shown to be NP-hard because it is a generalization of</p>
+<ol class="opts">
+<li class="correct yoursel">Clique-search<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Vertex Cover</li>
+<li class="">Subset Sum</li>
+<li class="">SAT</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Set b = a(a−1)/2: a subgraph with a vertices and that many edges must be a clique. So Clique is the special case; Dense Subgraph generalises it.</p></div>
+<div class="q"><div class="qhead"><h3>Q44</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Transitivity chain A → B → C; P ⊆ NP; NP-hard via an NP-complete reduction; unknown membership of C.</p>
+<p class="stem">You are given problems A, B, and C such that A is in the class P, B is NP-complete, and C is not known to be in the class NP. You are told that A reduces to B and B reduces to C.
+Check ALL true statements:</p>
+<ol class="opts">
+<li class="correct yoursel">A reduces to C.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">If S is a candidate solution to an instance I for problem C, we can check in polynomial time if S is indeed a solution.</li>
+<li class="correct yoursel">C is NP-hard.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">A is in the class NP.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Transitivity: A → B → C gives A → C. B NP-complete → C makes C NP-hard (hardness flows along the arrow). A ∈ P ⇒ A ∈ NP (P ⊆ NP). But C's membership in NP is *not known* — a candidate solution for C cannot be assumed checkable in poly time.</p></div>
+<div class="q"><div class="qhead"><h3>Q46</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Shortest-path algorithms (Dijkstra / Bellman–Ford); “an NP-hard problem in P ⇔ P = NP”.</p>
+<p class="stem">Consider the following problem:
+&quot;Given an input of a weighted graph G = (V, E), and two vertices u and v, output the shortest path between the vertices if it exists, and NO otherwise. &quot;
+Which of the following statements is true?</p>
+<ol class="opts">
+<li class="">This problem is known to be in NP Hard.</li>
+<li class="correct yoursel">It is not known whether or not this problem is in NP Hard.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">This problem is known not to be in NP Hard.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Shortest path is in P (Dijkstra / Bellman–Ford). Saying it is 'known not to be NP-hard' would require proving P ≠ NP: if it *were* NP-hard, then P = NP would follow. Since P vs NP is open, its NP-hardness is strictly 'not known'. This is the same careful wording as Q4/Q17 — 'known' means proven, not 'probably'.</p></div>
 <h2>Self-check (click to reveal)</h2>
 <details><summary>A is NP-complete, A → B in poly time, B ∈ NP. Is B NP-complete?</summary><p>Yes — B is NP-hard (hardness flows along the arrow) and B ∈ NP, so NP-complete.</p></details>
 <details><summary>If P = NP, is every NP problem in P?</summary><p>Yes, by definition: P = NP means every problem with a poly verifier also has a poly algorithm.</p></details>
