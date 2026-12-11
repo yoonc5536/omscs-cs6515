@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M4 — 4. Max Flow</h1>
-<div class="prio"><b>M4 · Priority 3 — 2 weeks of lectures (W7–8)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<div class="prio"><b>M4 · Priority 3 — 2 weeks of lectures (W7–8)</b></div><p class="sub"><b>Full questions + answers.</b> The cumulative final closed on Dec 7, 2026. Answers are my own independent solutions, not a Canvas key — the practice quiz shows no key. Flag anything that disagrees with the course staff's key.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
 <p class="sub">Weeks 7–8 · MF1–MF5 · Ford–Fulkerson, Edmonds–Karp, max-flow = min-cut · Practice questions: Q42</p>
 <h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — Flow network, residual graph, and the definition of a cut. Max flow only makes sense on top of the Graphs basics.</div>
 <h2>1. Core concepts</h2><ul>
@@ -57,9 +58,18 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>Bipartite matching (lecture scope — not in practice)</b> — Source → left vertices (capacity 1), left → right edges (capacity 1), right vertices → sink (capacity 1). Maximum matching size = maximum flow value. Unit capacities also give edge-disjoint paths.</li>
 </ul>
 <h2>2. Mini example</h2><div class="concept"><h3>Mini example — max flow 5, min cut 5</h3><p>s→a (3), s→b (2), a→t (2), b→t (3), a→b (1). Send 3 on s→a: 2 via a→t, 1 via a→b→t; send 2 on s→b→t. Total flow 5. The cut {s} has capacity 3 + 2 = 5 — so 5 is optimal by max-flow = min-cut.</p></div>
-<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<h2>3. Supplementary concepts per problem</h2><table class="plain"><tr><th>Q</th><th>Supplementary concept</th></tr>
 <tr><td>Q42</td><td>Residual graph; the set reachable from s; min-cut capacity = max-flow value.</td></tr>
 </table>
+<h2>4. Full problems (unabridged) + reasoning</h2>
+<div class="q"><div class="qhead"><h3>Q42</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Residual graph; the set reachable from s; min-cut capacity = max-flow value.</p>
+<p class="stem">True or False: given a flow network G = {(V, E →), c_e, s, t }, there is an efficient algorithm to compute a minimum s t − cut of G.</p>
+<ol class="opts">
+<li class="correct yoursel">True<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">False</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Max-flow = min-cut: run Edmonds–Karp (or any max-flow algorithm), then the set of vertices reachable from s in the residual graph gives a minimum cut.</p></div>
 <h2>Self-check (click to reveal)</h2>
 <details><summary>Why is Ford–Fulkerson pseudo-polynomial rather than polynomial?</summary><p>Its running time depends on the value |f*| of the flow, not just on the size of the input — the same input-size idea as Q14.</p></details>
 <details><summary>What is the residual capacity of a backward edge?</summary><p>f(e) — the amount of flow currently on the edge, which the algorithm may cancel.</p></details>
