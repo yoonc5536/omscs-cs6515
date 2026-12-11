@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M9 — Select-All 함정 드릴 + 구성형 드릴</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M9 — Select-All 함정 드릴 + 구성형 드릴</h1>
+<div class="prio"><b>M9 · 드릴 — 개념 시트 이후</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<p class="sub">새로 만든 변형 문제 10개 (practice 문제가 아니다): D1–D3 reduction 방향, D4–D5 RSA 층, D6–D7 “known”, D8 입력 크기, D9 Master Theorem, D10 dual 직접 구성. 답을 보기 전에 먼저 직접 풀어볼 것 — 답을 정하고 나서야 드릴이 의미가 있다.</p>
+<div class="q"><div class="qhead"><h3>D1</h3><span class="badge ok">Reduction 방향 (Q6 패턴)</span></div>
+<p class="stem">Let A be NP-complete and B ∈ NP, with a polynomial-time reduction A → B. Check ALL true statements:</p>
+<ol class="opts">
+<li>B is NP-hard.</li>
+<li>B is NP-complete.</li>
+<li>B is in P.</li>
+<li>If B is in P, then P = NP.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (0) B is NP-hard., (1) B is NP-complete., (3) If B is in P, then P = NP.</p><p>어려움은 화살표 방향으로 흐른다: A가 NP-complete이고 A → B이므로 B는 NP-hard이다 (0). B ∈ NP는 주어졌으므로 NP-hard + in NP = NP-complete이다 (1). B ∈ P인지는 모른다 (2는 거짓) — 하지만 B가 P에 속한다면 모든 NP 문제가 B로 reduce되어 P에 들어가므로 P = NP가 된다 (3). Q6에서 빠뜨린 옵션과 정확히 같은 형태이다: 다시 말한 것처럼 보이는 옵션도 확인할 것.</p></details></div>
+<div class="q"><div class="qhead"><h3>D2</h3><span class="badge ok">Reduction 방향 (화살표 반대)</span></div>
+<p class="stem">Let C be NP-complete and D ∈ NP, with a polynomial-time reduction D → C. Check ALL true statements:</p>
+<ol class="opts">
+<li>D is NP-hard.</li>
+<li>C is NP-hard.</li>
+<li>D is in P.</li>
+<li>The reduction D → C shows that C is at least as hard as D.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (1) C is NP-hard., (3) The reduction D → C shows that C is at least as hard as D.</p><p>화살표는 D → C를 향하므로 어려움은 C 쪽으로 흐르고 D 쪽으로는 흐르지 않는다: C는 NP-hard이다 (NP-complete이므로 주어진 사실) (1), C는 D보다 어렵거나 같다 (3). D의 어려움에 대해서는 아는 것이 없고 (0은 거짓), D ∈ P인지도 모른다 (2는 거짓). 화살표 방향이 문제의 전부이다.</p></details></div>
+<div class="q"><div class="qhead"><h3>D3</h3><span class="badge ok">Undecidability (Q36 패턴)</span></div>
+<p class="stem">Let H be the Halting problem (undecidable) and A any problem, with a reduction A → H. Check ALL true statements:</p>
+<ol class="opts">
+<li>A is undecidable.</li>
+<li>H is at least as hard as A.</li>
+<li>A could be decidable.</li>
+<li>If H were decidable, then A would be decidable.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (1) H is at least as hard as A., (2) A could be decidable., (3) If H were decidable, then A would be decidable.</p><p>어려움은 목표 쪽으로 흐른다: H는 A보다 어렵거나 같고 (1), A는 decidable일 수 있다 (2) — decidable한 문제도 undecidable한 문제로 reduce될 수 있다. 소속은 역방향으로 흐르므로, H의 decider가 있으면 A의 decider도 얻을 수 있다 (3). (0)만 거짓이다: A → H는 A의 decidability에 대해 아무것도 말해주지 않는다.</p></details></div>
+<div class="q"><div class="qhead"><h3>D4</h3><span class="badge ok">RSA 층 (Q48 패턴)</span></div>
+<p class="stem">Alice encrypts a message M with her private key, then encrypts the result with Bob&#x27;s public key. Charlie intercepts the ciphertext. Check ALL true statements:</p>
+<ol class="opts">
+<li>Bob can recover M.</li>
+<li>Charlie can recover M.</li>
+<li>Anyone with Alice&#x27;s public key can undo the inner layer — once the outer layer is removed.</li>
+<li>Alice&#x27;s private-key encryption added confidentiality.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (0) Bob can recover M., (2) Anyone with Alice&#x27;s public key can undo the inner layer — once the outer layer is removed.</p><p>바깥 층부터 벗긴다: 바깥 층은 Bob의 개인키가 필요하므로 Bob만 통과할 수 있고 (0), Charlie는 못한다 (1은 거짓). 바깥 층이 벗겨지면 안쪽 층은 개인키 암호화인데, Alice의 공개키를 가진 사람은 누구나 풀 수 있다 (2). 그래서 개인키 암호화는 기밀성을 더하지 않는다 (3은 거짓) — 이것은 서명이며, Q48에서 빠뜨린 옵션이다.</p></details></div>
+<div class="q"><div class="qhead"><h3>D5</h3><span class="badge ok">RSA 서명</span></div>
+<p class="stem">Alice “signs” a message by encrypting its hash with her private key and sends (message, signature). Check ALL true statements:</p>
+<ol class="opts">
+<li>Anyone with Alice&#x27;s public key can verify the signature.</li>
+<li>Only Bob can verify the signature.</li>
+<li>The signature provides confidentiality.</li>
+<li>The signature provides authenticity (only Alice could have made it).</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (0) Anyone with Alice&#x27;s public key can verify the signature., (3) The signature provides authenticity (only Alice could have made it).</p><p>검증에는 Alice의 공개키만 필요하므로 누구나 검증할 수 있다 (0). “Bob만” (1)은 거짓이다. 서명은 비밀을 위한 암호화가 아니다 — 기밀성은 제공하지 않지만 (2는 거짓), 진위(authenticity)는 제공한다. Alice의 개인키를 가진 사람만 만들 수 있기 때문이다 (3).</p></details></div>
+<div class="q"><div class="qhead"><h3>D6</h3><span class="badge ok">“Known” (Q46 패턴)</span></div>
+<p class="stem">Check ALL statements that are known to be true:</p>
+<ol class="opts">
+<li>Sorting n numbers is in P.</li>
+<li>3-SAT is not in P.</li>
+<li>The shortest-path problem is not NP-hard.</li>
+<li>MST is in P.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (0) Sorting n numbers is in P., (3) MST is in P.</p><p>정렬과 MST는 다항식 시간 알고리즘이 있다 — 알려진 사실이다 (0, 3). “3-SAT는 P에 속하지 않는다”는 P ≠ NP를 해결하는 것이므로 알려진 것이 아니다 (1은 거짓). “최단 경로는 NP-hard가 아니다”도 P ≠ NP 증명이 필요하다 (2는 거짓) — 이것이 Q46의 함정이다: P에 속하는 문제라도 NP-hard가 아니라고 “알려진” 것은 아니다.</p></details></div>
+<div class="q"><div class="qhead"><h3>D7</h3><span class="badge ok">“Known” + P = NP</span></div>
+<p class="stem">Check ALL true statements:</p>
+<ol class="opts">
+<li>P ⊆ NP is known.</li>
+<li>NP ⊆ P is known.</li>
+<li>If P = NP, then every NP-complete problem is in P.</li>
+<li>Integer factorisation is known to be in P.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (0) P ⊆ NP is known., (2) If P = NP, then every NP-complete problem is in P.</p><p>P ⊆ NP는 정리이다 (poly 알고리즘은 그 자체가 poly verifier이다) (0). NP ⊆ P는 바로 미해결인 P vs NP 문제이다 — 알려진 것이 아니다 (1은 거짓). P = NP라면 모든 NP 문제, 따라서 모든 NP-complete 문제도 P에 속한다 (2). 인수분해는 NP ∩ coNP에 속하지만 P에 속한다고 알려지지는 않았다 (3은 거짓).</p></details></div>
+<div class="q"><div class="qhead"><h3>D8</h3><span class="badge ok">입력 크기 (Q14 패턴)</span></div>
+<p class="stem">An algorithm runs in time O(n·2^k), where n is the number of vertices and k is an integer given in binary (log k bits). Check ALL true statements:</p>
+<ol class="opts">
+<li>The running time is polynomial in the input size.</li>
+<li>The running time is pseudo-polynomial.</li>
+<li>O(n·k) is polynomial in the input size (k in binary).</li>
+<li>O(n log k) is polynomial in the input size.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (1) The running time is pseudo-polynomial., (3) O(n log k) is polynomial in the input size.</p><p>이진으로 쓰인 k는 log k 비트를 차지하므로 2^k는 입력 크기에 대해 지수적이다: O(n·2^k)는 polynomial이 아니고 (0은 거짓) pseudo-polynomial이다 (1). O(n·k)도 log k에 대해 지수적이다 — k 자체가 문제이다 (2는 거짓). O(n log k)는 polynomial이다. log k가 (입력 크기의 일부이기 때문이다 (3). Q14와 같은 아이디어이다.</p></details></div>
+<div class="q"><div class="qhead"><h3>D9</h3><span class="badge ok">Master Theorem — 약한 상한도 참이다</span></div>
+<p class="stem">T(n) = 4T(n/2) + O(n). Check ALL true statements:</p>
+<ol class="opts">
+<li>T(n) = O(n²).</li>
+<li>T(n) = O(n² log n).</li>
+<li>T(n) = Ω(n²).</li>
+<li>The Master Theorem case 2 applies.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (0) T(n) = O(n²)., (1) T(n) = O(n² log n)., (2) T(n) = Ω(n²).</p><p>log₂4 = 2 &gt; 1이므로 case 1이고 T(n) = Θ(n²)이다. 따라서 O(n²) (0)와 Ω(n²) (2)는 모두 참이고, 더 약한 상한 O(n² log n) (1)도 참이다: 참인 진술은 약하다는 이유로 거짓이 되지 않는다. (3)만 거짓이다. case 2가 아니라 case 1이 적용되기 때문이다. Select-all 문제에서는 더 빡빡한 상한이 존재한다는 이유로 진술을 거짓으로 표시하지 말 것.</p></details></div>
+<div class="q"><div class="qhead"><h3>D10</h3><span class="badge ok">구성형 — dual 직접 구성하기 (Q30 패턴)</span></div>
+<p class="stem">Consider the LP: maximise 3x₁ + 2x₂ subject to x₁ + x₂ ≤ 5, 2x₁ + x₂ ≤ 8, x₁, x₂ ≥ 0. Which of the following is its dual? Check ALL that apply (only one is correct):</p>
+<ol class="opts">
+<li>Minimise 5y₁ + 8y₂ subject to y₁ + 2y₂ ≥ 3, y₁ + y₂ ≥ 2, y₁, y₂ ≥ 0.</li>
+<li>Minimise 5y₁ + 8y₂ subject to y₁ + 2y₂ ≤ 3, y₁ + y₂ ≤ 2, y₁, y₂ ≥ 0.</li>
+<li>Maximise 5y₁ + 8y₂ subject to y₁ + 2y₂ ≥ 3, y₁ + y₂ ≥ 2, y₁, y₂ ≥ 0.</li>
+<li>Minimise 3y₁ + 2y₂ subject to y₁ + 2y₂ ≥ 5, y₁ + y₂ ≥ 8, y₁, y₂ ≥ 0.</li>
+</ol>
+<details><summary>정답 보기</summary><p><b>정답:</b> (0) Minimise 5y₁ + 8y₂ subject to y₁ + 2y₂ ≥ 3, y₁ + y₂ ≥ 2, y₁, y₂ ≥ 0.</p><p>Dual 만드는 법: A를 transpose하고, b와 c를 바꾸고, max를 min으로, ≤를 ≥로 바꾼다. 여기서 A = [[1,1],[2,1]], b = (5,8), c = (3,2)이다. 따라서 dual은 min 5y₁ + 8y₂, s.t. y₁ + 2y₂ ≥ 3, y₁ + y₂ ≥ 2, y ≥ 0 — 옵션 (0)이다. 확인: primal 최적값은 (x₁,x₂) = (5,0)에서 15, dual 최적값은 (y₁,y₂) = (3,0)에서 15이다. Strong duality대로 같다. 다른 옵션들은 각각 잘못된 부분을 뒤집었다: (1) 부등호 방향, (2) max/min, (3) b와 c.</p></details></div>
+<hr><p class="sub">2026년 가을 CS 6515 practice cumulative final(Weeks 1–14)을 바탕으로 만든 개인 스터디 노트. Georgia Tech와 무관.</p>
+</body></html>
