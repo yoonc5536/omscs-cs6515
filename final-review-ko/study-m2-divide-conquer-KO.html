@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M2 — 2. Divide &amp; Conquer, Recurrences, FFT &amp; Selection</h1>
-<div class="prio"><b>M2 · 5순위 — 강의 3주 (W3–4, 14)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<div class="prio"><b>M2 · 5순위 — 강의 3주 (W3–4, 14)</b></div><p class="sub"><b>문제 전문 + 정답 포함.</b> 본고사는 2026년 12월 7일에 마감됐다. 정답은 Canvas 키가 아니라 내 독립 풀이이다 — practice quiz에는 정답이 표시되지 않는다. 교수진의 키와 다르면 알려달라.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
 <p class="sub">Weeks 3–4, 14 · DC1–DC5 · Practice 문제: Q1, Q7, Q8, Q9, Q10, Q15, Q18, Q26, Q50, Q51</p>
 <h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: 점화식 읽는 법, O-표기법, Master Theorem의 전제(a ≥ 1, b &gt; 1, f(n)의 형태). Master Theorem은 이 전제가 없으면 적용할 수 없다.</div>
 <h2>1. 핵심 개념</h2><ul>
@@ -57,7 +58,7 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>Median-of-medians</b>: 그룹 크기 5와 7은 둘 다 선형, 3은 안 된다 (Q50); good pivot 정의와 개수 세기 (Q51: n=8이면 3n/4=6, 극단값도 6≤6으로 통과)</li>
 </ul>
 <h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — Master Theorem 한 줄</h3><p>T(n) = 2T(n/2) + O(n)(merge sort): log₂2 = 1 = f의 차수 → case 2 → O(n log n). T(n) = 3T(n/2) + O(n): log₂3 ≈ 1.58 &gt; 1 → case 1 → O(n^1.58).</p></div>
-<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<h2>3. 문제별 보강 개념</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
 <tr><td>Q1</td><td>Master Theorem 3가지 경우; log_b a와 f 차수 비교; O(n²) vs O(n log n) 비교</td></tr>
 <tr><td>Q7</td><td>Counting sort; 값 범위(range) vs n; 비교 정렬 하한 Ω(n log n)의 적용 범위</td></tr>
 <tr><td>Q8</td><td>존재성 논증 (전역 최댓값이 local max); binary search invariant (더 큰 이웃 쪽에 local max 존재)</td></tr>
@@ -69,6 +70,147 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <tr><td>Q50</td><td>Median-of-medians 보장 계산 (그룹 7: 최소 2n/7개가 median-of-medians 이하 → 반대쪽 최대 5n/7)</td></tr>
 <tr><td>Q51</td><td>중복이 있는 배열에서 \</td></tr>
 </table>
+<h2>4. 문제 전문 (축약 없음) + 리즈닝</h2>
+<div class="q"><div class="qhead"><h3>Q1</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Master Theorem 3가지 경우; log_b a와 f 차수 비교; O(n²) vs O(n log n) 비교</p>
+<p class="stem">Dario and Oliver are working independently on new Divide and Conquer algorithms to multiply two n-bit integers.
+Dario came up with an algorithm that splits the problem into four subproblems, each multiplying integers of size n/3 bits, and the conquering step takes him time O(n^2).
+Oliver splits the problem into two subproblems, each multiplying integers of size n/2 bits, and his conquering step takes linear time.
+Answer the following.
+A. The recurrence relation for the runtime of Dario&#x27;s algorithm is [dropdown — choices listed below].
+B. The runtime of Oliver&#x27;s algorithm is [dropdown — choices listed below].
+C. Which of the two algorithms is asymptotically faster? [dropdown — choices listed below].</p>
+<p class="subpart">A. The recurrence relation for the runtime of Dario&#x27;s algorithm is:</p><ol class="opts">
+<li class="correct yoursel">I. T(n)=4T(n/3)+O(n^2)<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">II. T(n)=3T(n/4)+O(n^2)</li>
+<li class="">III. T(n)=4T(n^2)+O(n/3)</li>
+<li class="">IV. T(n)=4T(n/2)+ 3T(n/2)</li>
+</ol>
+<p class="subpart">B. The runtime of Oliver&#x27;s algorithm is:</p><ol class="opts">
+<li class="">I. O(n)</li>
+<li class="correct yoursel">II. O(n log n)<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">III. O(n^2)</li>
+<li class="">IV. O(n^(log 2))</li>
+</ol>
+<p class="subpart">C. Which of the two algorithms is asymptotically faster?</p><ol class="opts">
+<li class="">Dario&#x27;s algorithm is asymptotically faster.</li>
+<li class="correct yoursel">Oliver&#x27;s algorithm is asymptotically faster.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Both algorithms have the same asymptotic runtime.</li>
+<li class="">It cannot be determined.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> Dario: log₃4 ≈ 1.26 &lt; 2라 결합 단계 O(n²)이 지배 → O(n²). Oliver: a=2, b=2, log₂2=1=f 차수 → O(n log n). Oliver가 빠르다</p>
+<p class="why"><span class="lbl">이유</span><br>Dario: log₃4 ≈ 1.26 < 2라 결합 단계 O(n²)이 지배 ⇒ O(n²). Oliver: a=2, b=2, log₂2 = 1 = f(n)의 차수 ⇒ O(n log n). O(n log n)이 O(n²)보다 빠르다.</p></div>
+<div class="q"><div class="qhead"><h3>Q7</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Counting sort; 값 범위(range) vs n; 비교 정렬 하한 Ω(n log n)의 적용 범위</p>
+<p class="stem">You are given a set S of n natural numbers, each less than 2024n.
+True or False: it is possible to sort S in time O(n).</p>
+<ol class="opts">
+<li class="correct yoursel">True<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">False</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 값 &lt; 2024n이라 범위가 O(n). Counting sort는 O(n+범위)=O(n). 비교 정렬 하한은 값에 제한이 없을 때만 적용된다</p>
+<p class="why"><span class="lbl">이유</span><br>값의 범위도 O(n)(0…2024n−1)이라 counting sort가 O(n + 범위) = O(n). 비교 정렬 하한 Ω(n log n)은 값에 제한이 없을 때의 이야기.</p></div>
+<div class="q"><div class="qhead"><h3>Q8</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 존재성 논증 (전역 최댓값이 local max); binary search invariant (더 큰 이웃 쪽에 local max 존재)</p>
+<p class="stem">Consider the problem of finding a local max.
+Given an integer array A of size n with distinct entries, we wish to find an element in the array larger than its neighboring entries. More precisely, we look for an entry A[i] such that A[i]&gt;A[i-1] and A[i]&gt;A[i+1]. Note that if i=1 or i=n we only compare to one adjacent entry.
+Skipping the correctness and analysis sections, a solution that would be considered correct and most efficient for this class would be:</p>
+<ol class="opts">
+<li class="">Modify Merge Sort such that during the merging step when an element is selected from the left subarray, we return that element, otherwise we return that no local max exists.</li>
+<li class="correct yoursel">Run a binary search type of argument: if the middle element satisfies A[m]&gt;A[m-1] and A[m]&gt;A[m+1], we return A[m], otherwise if A[m]&lt;A[m+1] we recurse to the right half of the array; else if A[m]&lt;A[m-1] we recurse to the left half of the array. The base case is when the length of the array is equal to 1, in which case we return the remaining element in the subproblem.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Linearly scan the array A. When looking at A[i], check for the local max condition and return A[i] if both inequalities are satisfied.</li>
+<li class="">Find the max entry of the array A, and return that value.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> A[m]이 아니면 더 큰 이웃 쪽에 반드시 local max가 있다. 선형 스캔은 맞지만 O(n), merge-sort 옵션들은 local max와 무관하다</p>
+<p class="why"><span class="lbl">이유</span><br>Local max는 항상 존재(전역 최댓값이 local max). A[m]이 아니면 더 큰 이웃 쪽에 반드시 local max가 있다 — 그게 binary-search 단계. 선형 스캔은 맞지만 O(n), merge-sort 옵션들은 틀렸다.</p></div>
+<div class="q"><div class="qhead"><h3>Q9</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 곱의 차수; 보간(interpolation)에 필요한 점의 개수; FFT의 2의 거듭제곱 요구조건 vs 일반 DFT</p>
+<p class="stem">Consider the polynomial f(x), defined as follows:
+f(x) = x^3 + 3 x + 2
+Alice wants to use FFT to help her to efficiently find (f(x))^2 - that is, the product of f(x) times itself. Which of the following are VALID roots of unity to use with FFT for this purpose?(select all correct answers.)</p>
+<ol class="opts">
+<li class="correct yoursel">8<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">6</li>
+<li class="">7</li>
+<li class="">27</li>
+<li class="correct yoursel">32<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> f² 차수는 6 → 최소 7개 점. FFT는 N이 2의 거듭제곱이어야 한다. 8, 32만 두 조건 충족. 6은 너무 작고 7, 27은 2의 거듭제곱이 아니다</p>
+<p class="why"><span class="lbl">이유</span><br>f²의 차수는 6이라 보간에 최소 7개 점(N ≥ 7)이 필요하고, FFT는 N이 2의 거듭제곱이어야 한다. 8, 32만 두 조건을 모두 만족. 6은 너무 작고, 7, 27은 2의 거듭제곱이 아니다.</p></div>
+<div class="q"><div class="qhead"><h3>Q10</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> f(n)=√n인 경우의 Master (log₄5 &gt; 1/2); f(n)=n²인 경우의 log factor</p>
+<p class="stem">You are given two alternatives to solve a problem using a Divide and Conquer approach. Given an input of size n you
+1. Divide the input into 5 subproblems, each of size n / 4. Then you combine the subproblems with additional work 2 sqrt(n).
+2. Divide the problem into 9 subproblems, each of size n / 3. then you combine the subproblems with additional work n^2 + 1.
+Check ALL true statements.</p>
+<ol class="opts">
+<li class="correct yoursel">A recurring relation to compute the runtime of alternative 1 is T(n) = 5 T(n / 4) + O(sqrt(n)).<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">The runtime of alternative 2 satisfies T(n) = O(n^2 log (n))<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">Alternative 1 is fastest than alternative 2.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Alternative 2 is fastest than alternative 1.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> Alt 1: T(n)=5T(n/4)+O(√n), log₄5≈1.16 → O(n^1.16). Alt 2: log₃9=2=f 차수 → O(n² log n). Alt 1이 이긴다. (결합 작업은 2n이 아니라 2√n — 정정 사항)</p>
+<p class="why"><span class="lbl">이유</span><br>Alt 1: T(n) = 5T(n/4) + O(√n) — 결합 작업은 2n이 아니라 2√n이다. log₄5 ≈ 1.16 > 1/2라 T₁(n) = O(n^log₄5) ≈ O(n^1.16). Alt 2: log₃9 = 2 = f의 차수 ⇒ O(n² log n). Alt 1이 이긴다.</p></div>
+<div class="q"><div class="qhead"><h3>Q15</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 인덱스 매핑 (내림차순 배열을 뒤집지 않고 거꾸로 접근); 두 정렬 배열의 k번째 원소 이진 탐색 아이디어</p>
+<p class="stem">True or False: Finding the kth smallest element in the union of two sorted n-sized arrays can be O(log n) if one is in ascending order, and the other is in descending order.
+Select the most correct answer.</p>
+<ol class="opts">
+<li class="correct yoursel">True.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">False, we must first sort the descending array in O(n log n).</li>
+<li class="">False, we must first reverse the descending array in O(n).</li>
+<li class="">If both arrays hold distinct values, then true. Else, false.</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 물리적 reverse는 불필요하다. i ↦ n−1−i로 O(1) 접근 후 기존 O(log n) 탐색을 그대로 쓴다. &quot;O(n)에 뒤집어야 한다&quot;는 배열을 실제로 뒤집어야 한다는 가정이다</p>
+<p class="why"><span class="lbl">이유</span><br>물리적으로 뒤집을 필요가 없다: 내림차순 배열을 인덱스만 거꾸로(i ↦ n−1−i) 접근하면 O(1)이고, 기존 O(log n) binary search를 그대로 쓴다. 'O(n)에 뒤집어야 한다'는 보기는 배열을 실제로 뒤집어야 한다고 가정한 함정.</p></div>
+<div class="q"><div class="qhead"><h3>Q18</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Merge 단계의 counting invariant (오른쪽 원소는 왼쪽 남은 원소 전부와 inversion); 위치 불일치 세기의 오류</p>
+<p class="stem">Consider the classic problem, counting inversions.
+Given an integer array A of size n, find the inversion count in the array. Two array elements A[i] and A[j] form an inversion if A[i] &gt; A[j] and i &lt; j. A sorted ascending array has 0 inversions. A sorted descending array has n(n-1)/2 inversions.
+Skipping the correctness and analysis sections, a solution that would be considered correct and efficient for this class would be:</p>
+<ol class="opts">
+<li class="correct yoursel">Modify Merge Sort such that during the merge step, when an element is selected from the right subarray, add to a count the number of elements remaining in the left subarray. Return this count along with the sorted array. Run Merge Sort on A and return the count.<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">Run Merge Sort on array A to get back array B. Count how many A[i] != B[i] where 1 &lt;= i &lt;= n. Return this count.</li>
+<li class="">Modify Fast Select to return the index of the kth smallest element. For each k such that 1 &lt;= k &lt;= n, use Fast Select to find the index of the kth element in A as i. Sum up max(0, i-k) where 1 &lt;= k &lt;= n. Return this sum.</li>
+<li class="">Modify Binary Search to return the index of the leftmost matching value. Merge sort the array A to get back array B. For each element B[k] where 1 &lt;= k &lt;=n, use Binary Search to find B[k] in A as i. Sum up max(0, i-k) where 1 &lt;= k &lt;= n. Return this sum.</li>
+<li class="">Use Dynamic Programming: Let T(i) = The number of inversions in A[1...i] T(0) = 0 T(i) = T(i-1) + |{A[i] &lt; A[j]: 1 &lt;= j &lt;= i-1}| where 1 &lt;= i &lt;= n We return T(n)</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 오른쪽에서 가져온 원소는 왼쪽에 남은 모든 원소와 inversion을 이룬다. 정렬 후 위치 불일치를 세는 것은 inversion 개수가 아니다</p>
+<p class="why"><span class="lbl">이유</span><br>오른쪽에서 가져온 원소는 왼쪽에 남은 모든 원소(더 크고 앞에 있던 원소)와 inversion을 이룬다. 정렬 후 위치 불일치를 세는 방법이나 Fast Select/DP 옵션은 inversion 개수가 아니다.</p></div>
+<div class="q"><div class="qhead"><h3>Q26</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Recurrence tree 레벨 정의 (k=0이 루트); 레벨 k의 크기 n/3^k, 개수 2^k</p>
+<p class="stem">We have a Divide &amp; Conquer algorithm which is described by the recurrence T(n) = 2 T(n / 3) + O(n). The original input is the k = 0 level of recurrence. Assuming a sufficiently large input, what is the size of each subproblem at the k = 2 level of recurrence?</p>
+<p class="note">출처 노트: 저장된 Canvas 페이지에 k = 2 레벨 부분에 깨진 MathJax 조각(“Error parsing MathML…”)이 있어 오류 문구를 제거했다. 선택지를 보면 의도한 문구는 분명하다.</p>
+<ol class="opts">
+<li class="">n/4</li>
+<li class="">n/2</li>
+<li class="">n/3</li>
+<li class="correct yoursel">n/9<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">None of these answers</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 매 레벨 3으로 나뉜다. 레벨 2는 n/3²=n/9. (개수는 2²=4개지만 물은 것은 크기다)</p>
+<p class="why"><span class="lbl">이유</span><br>매 레벨마다 3으로 나뉜다: 레벨 1은 n/3, 레벨 2는 n/3² = n/9. (그 레벨의 부분문제 개수는 2² = 4개지만, 물은 것은 크기다.)</p></div>
+<div class="q"><div class="qhead"><h3>Q50</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> Median-of-medians 보장 계산 (그룹 7: 최소 2n/7개가 median-of-medians 이하 → 반대쪽 최대 5n/7)</p>
+<p class="stem">You are implementing the Fast Select Algorithm (a.k.a. median of medians). To find the set of medians, your code splits the input into groups of size 7, instead of 5.
+True or False: Your algorithm still runs in linear time.</p>
+<ol class="opts">
+<li class="correct yoursel">True<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="">False</li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> 점화식 T(n) ≤ T(n/7)+T(5n/7)+O(n), 계수 합 6n/7 &lt; n이라 선형. 그룹 크기 3은 안 되고 5와 7은 된다</p>
+<p class="why"><span class="lbl">이유</span><br>그룹 크기 7도 된다: 점화식 T(n) ≤ T(n/7) + T(5n/7) + O(n)에서 n/7 + 5n/7 < n이라 여전히 O(n). (그룹 크기 3은 안 되고, 5와 7은 된다.)</p></div>
+<div class="q"><div class="qhead"><h3>Q51</h3><span class="badge ok">✓ 정답</span></div>
+<p class="supp"><b>보강 개념:</b> 중복이 있는 배열에서 \</p>
+<p class="stem">Recall that a pivot p is called good if |A &lt; p| ≤ 3n/4 and |A &gt; p| ≤ 3n/4, where |A| = n. For A = {0, 2, 1, 1, 2, 5, 0, 5}, which of the following are good pivots? Check ALL that apply.</p>
+<ol class="opts">
+<li class="correct yoursel">0<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">2<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">1<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+<li class="correct yoursel">5<span class="tag c">✓ 정답</span><span class="tag y">★ 내 답</span></li>
+</ol>
+<p class="keyline"><b>핵심 리즈닝:</b> A&lt;p\</p>
+<p class="why"><span class="lbl">이유</span><br>n = 8이라 3n/4 = 6. p=0: (0, 6) ✓ · p=1: (2, 4) ✓ · p=2: (4, 2) ✓ · p=5: (6, 0) ✓. 6 ≤ 6이라 양극단 값도 통과한다.</p></div>
 <h2>셀프체크 (클릭하면 답이 보인다)</h2>
 <details><summary>T(n) = 4T(n/2) + O(n). Master Theorem 몇 번째 경우인가?</summary><p>Case 1: log₂4 = 2 &gt; 1이므로 T(n) = Θ(n²).</p></details>
 <details><summary>FFT: 곱의 차수가 4이다. 최소 몇 개의 점이 필요한가?</summary><p>보간에 5개 — 그리고 N은 2의 거듭제곱이어야 하므로 8이다.</p></details>
