@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M3 — 3. Graphs: DFS, SCC, Topological Sort, MST &amp; Shortest Paths</h1>
-<div class="prio"><b>M3 · Priority 6 — 2 weeks of lectures (W5–6)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<div class="prio"><b>M3 · Priority 6 — 2 weeks of lectures (W5–6)</b></div><p class="sub"><b>Full questions + answers.</b> The cumulative final closed on Dec 7, 2026. Answers are my own independent solutions, not a Canvas key — the practice quiz shows no key. Flag anything that disagrees with the course staff's key.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
 <p class="sub">Weeks 5–6 · DP3, GR1–GR3 · DFS pre/post, SCC condensation, MST, Floyd–Warshall · Practice questions: Q2, Q11, Q23, Q28, Q29, Q31, Q34, Q35, Q37, Q40</p>
 <h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — Directed vs undirected graphs, DFS tree, and the definitions of SCC, DAG and topological order. “The SCC condensation is a DAG” is the starting point of everything after it.</div>
 <h2>1. Core concepts</h2><ul>
@@ -58,7 +59,7 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>Forest formula</b> — m = n − |C|; connected + acyclic = tree; DFS runs in O(n+m) = O(n) (Q40).</li>
 </ul>
 <h2>2. Mini example</h2><div class="concept"><h3>Mini example — the diamond DAG</h3><p>a→b, a→c, b→d, c→d. Two topological orders: a, b, c, d and a, c, b, d. More than one ordering ⇒ no Hamiltonian path. One picture kills Q37&#x27;s options 1–3.</p></div>
-<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<h2>3. Supplementary concepts per problem</h2><table class="plain"><tr><th>Q</th><th>Supplementary concept</th></tr>
 <tr><td>Q2</td><td>Weakly connected components; Hamiltonian path vs number of topo orderings; DAG edge count can be Θ(n²).</td></tr>
 <tr><td>Q11</td><td>Condensation DAG; independence of source and sink counts; the diamond counterexample.</td></tr>
 <tr><td>Q23</td><td>Cyclomatic number m − n + 1; spanning tree + non-tree edges; max-edge swap on a cycle.</td></tr>
@@ -70,6 +71,113 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <tr><td>Q37</td><td>Hamiltonian path ⇒ unique topo order (contrapositive); the diamond counterexample.</td></tr>
 <tr><td>Q40</td><td>Forest formula m = n − |C|; tree definition (connected + acyclic); DFS O(n+m).</td></tr>
 </table>
+<h2>4. Full problems (unabridged) + reasoning</h2>
+<div class="q"><div class="qhead"><h3>Q2</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Weakly connected components; Hamiltonian path vs number of topo orderings; DAG edge count can be Θ(n²).</p>
+<p class="stem">Consider a disconnected, acyclic, directed graph G = (V, E) with a set of strongly connected components C. Consider vertices u, v ∈ V such that they belong to different strongly connected components.
+Select all of the following statements which are always true.</p>
+<ol class="opts">
+<li class="">Either u is reachable from v or v is reachable from u.</li>
+<li class="">The number of edges in the graph is |E| ≤ |V| − 1.</li>
+<li class="correct yoursel">There is strictly more than 1 unique topological ordering of the graph.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">There are at least 2 source SCC in the graph.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">The number of SCC is exactly equal to the number of vertices, |C| = |V|.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Acyclic ⇒ every SCC is a singleton, so |C| = |V|. Disconnected ⇒ no Hamiltonian path, so ≥ 2 topological orderings; each weakly-connected component contributes a source SCC, so ≥ 2 sources. Reachability between arbitrary u, v and |E| ≤ |V|−1 are both false (a DAG can have Θ(n²) edges).</p></div>
+<div class="q"><div class="qhead"><h3>Q11</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Condensation DAG; independence of source and sink counts; the diamond counterexample.</p>
+<p class="stem">Consider a connected, acyclic, directed graph G = (V, E) with a set of strongly connected components C. Consider vertices u, v ∈ V such that they belong to different strongly connected components.
+Select all of the following statements which are always true.</p>
+<ol class="opts">
+<li class="correct yoursel">There is at least 1 topological ordering of the connected components.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">The number of source SCC is equal to the number of sink SCC.</li>
+<li class="">Either u is reachable from v or v is reachable from u.</li>
+<li class="">The number of edges in the graph is exactly |E| = |V| − 1.</li>
+<li class="correct yoursel">The number of SCC is exactly equal to the number of vertices, |C| = |V|.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>The SCC condensation of a DAG is a DAG, so it has a topological ordering; acyclic ⇒ |C| = |V|. Source count need not equal sink count (e.g. one source, two sinks), reachability is not guaranteed, and a connected DAG can have more than |V|−1 edges (diamond: 4 vertices, 4 edges).</p></div>
+<div class="q"><div class="qhead"><h3>Q23</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Cyclomatic number m − n + 1; spanning tree + non-tree edges; max-edge swap on a cycle.</p>
+<p class="stem">Let G=(V,E) be an undirected, connected, weighted graph. You are told that G has exactly 6515 cycles.
+True or False: there is a linear time algorithm to find a MST of G.</p>
+<ol class="opts">
+<li class="correct yoursel">True<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">False</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Cyclomatic number m − n + 1 = 6515 (constant), so m = n + 6514 = O(n). Take any spanning tree in O(n) (DFS), then for each of the 6515 non-tree edges, find the heaviest edge on its cycle and swap if heavier — O(1) cycles × O(n) work = O(n). (Kruskal alone would be O(n log n); the constant number of cycles is the point.)</p></div>
+<div class="q"><div class="qhead"><h3>Q28</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Predecessor-chasing argument; source uniqueness ⇒ reachability.</p>
+<p class="stem">Let G=(V,E) be a Directed Acyclic Graph with exactly one source vertex. Which of the following statements must be true?</p>
+<ol class="opts">
+<li class="correct yoursel">For every vertex v, there is a path from the unique source to v.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">There is a path that visits all vertices.</li>
+<li class="">There is a unique topological sorting.</li>
+<li class="">There are no cross-edge in G.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Follow predecessors backwards from any vertex: in a DAG you must stop at a source, and there is only one — so it is reachable from that source. A Hamiltonian path, a unique topological ordering, and 'no cross edges' are all false in general.</p></div>
+<div class="q"><div class="qhead"><h3>Q29</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Successor-chasing argument (mirror of Q28).</p>
+<p class="stem">Let G=(V,E) be a Directed Acyclic Graph with exactly one sink vertex. Which of the following statements must be true?</p>
+<ol class="opts">
+<li class="correct yoursel">For every vertex v, there is a path from v to the unique sink.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">There is a path that visits all vertices.</li>
+<li class="">There is a unique topological sorting.</li>
+<li class="">There are no cross-edge in G.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Mirror image of Q28: follow successors forward from any vertex; in a DAG you must stop at a sink, and there is only one.</p></div>
+<div class="q"><div class="qhead"><h3>Q31</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Interval nesting ⇔ ancestor; tree-edge pre-number counterexample (second child).</p>
+<p class="stem">You run DFS on a directed graph G=(V,E) and have access to the pre and post label of each vertex.
+Which of the following statements are true? Check ALL that apply.</p>
+<ol class="opts">
+<li class="">(u → v) is a tree edge if and only if pre(u)+1=pre(v).</li>
+<li class="correct yoursel">(v → u) is a back edge if and only if post(u)&gt;post(v).<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">You are further given that G is strongly connected. Then there is a vertex u such that pre(u)=1 and post(u)=2n.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">One can classify the edge (u → v) as tree edge, forward edge, back edge, or cross edge once we know the numbers pre(u), post(u), pre(v), post(v).<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>pre(u)+1 = pre(v) is not equivalent to a tree edge: a tree edge to a second child has pre(v) > pre(u)+1. The other three hold: post(u) > post(v) for an edge v→u means u was still active when v finished, i.e. u is an ancestor; in a strongly connected graph the first-discovered vertex reaches all and finishes last; interval nesting (pre/post) classifies tree / forward / back / cross edges.</p></div>
+<div class="q"><div class="qhead"><h3>Q34</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Every directed cycle contains a back edge; many cycles sharing one edge; DFS-order dependence of the classification.</p>
+<p class="stem">After running DFS on a directed graph G=(V,E), you found exactly one back edge, denoted e.
+Select all the true statements.</p>
+<ol class="opts">
+<li class="">There is exactly one cycle in G.</li>
+<li class="">Every run of DFS will classify exactly one edge as a back edge (maybe distinct from e), regardless of the order of the vertices.</li>
+<li class="">Every run of DFS will classify the edge e as a back edge, regardless of the order of the vertices.</li>
+<li class="correct yoursel">Every cycle in G traverses the back edge e.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Every directed cycle contains a back edge (in any DFS), and e is the only one — so every cycle uses e. But there need not be exactly one cycle: several different cycles can all share e. And in a different DFS order, e might be classified differently, so the 'every run' options are false.</p></div>
+<div class="q"><div class="qhead"><h3>Q35</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> D(0,s,t) base values (0 / edge weight / ∞); negative-cycle detection via the diagonal D(v,v) &lt; 0; O(|V|³) table size.</p>
+<p class="stem">Check ALL true statements about Floyd-Warshall&#x27;s algorithm to find shortest path between every pair of vertices in a graph G = (V, E):</p>
+<ol class="opts">
+<li class="">The base case is D(0, s, t) = 0 for all s, t ∈ V</li>
+<li class="correct yoursel">The recurrence relation for entries of the table is D(i, s, t) = min { D(i − 1, s, t); D(i − 1, s, i) + D(i − 1, i, t) }<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">This algorithms can detect if any given vertex v ∈ V belongs to a negative weighted cycle<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">The runtime is O(|V|^3)<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Base case D(0,s,t) is 0 only when s = t; otherwise it is the direct edge weight (or ∞). The recurrence, the O(V³) runtime, and negative-cycle detection from the diagonal are all correct.</p></div>
+<div class="q"><div class="qhead"><h3>Q37</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Hamiltonian path ⇒ unique topo order (contrapositive); the diamond counterexample.</p>
+<p class="stem">Let G=(V,E) be a Directed Acyclic Graph that has multiple topological sortings. Which of the following statements must be true?</p>
+<ol class="opts">
+<li class="">This graph must have more than 2 vertices.</li>
+<li class="">This graph must have more than one source vertex or more than one sink vertex.</li>
+<li class="">This graph must have less than n edges.</li>
+<li class="correct yoursel">A path that visits all vertices cannot exist.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>A Hamiltonian path would force its vertex order to be the unique topological ordering. Multiple orderings ⇒ no such path. The other options fail on the diamond (2 sources? no — one source, one sink, 4 vertices, 4 edges, 2 orderings).</p></div>
+<div class="q"><div class="qhead"><h3>Q40</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Forest formula m = n − |C|; tree definition (connected + acyclic); DFS O(n+m).</p>
+<p class="stem">Consider an undirected, acyclic graph G with a set of connected components C, with n vertices and m edges.
+Which of the following is true? Select all that apply.</p>
+<ol class="opts">
+<li class="correct yoursel">The number of edges in G is less than the number of vertices in G.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">The number of edges in G is equal to n-1.</li>
+<li class="correct yoursel">If |C| = 1 (that is, the number of connected components is equal to 1), then G is a tree.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">The runtime of DFS on this graph can be simplified to O(n).<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>A forest has m = n − |C| ≤ n−1 < n, so m = n−1 only when connected. Connected + acyclic = tree. DFS is O(n+m) = O(n) since m = O(n).</p></div>
 <h2>Self-check (click to reveal)</h2>
 <details><summary>An acyclic digraph: how many vertices per SCC?</summary><p>One — every SCC is a singleton, so |C| = |V|.</p></details>
 <details><summary>A DAG has two topological orderings. Does it have a Hamiltonian path?</summary><p>No — a Hamiltonian path would force a unique topological order.</p></details>
