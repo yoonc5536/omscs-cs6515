@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M6 — 6. NP, Reductions, P vs NP &amp; Undecidability</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M6 — 6. NP, Reductions, P vs NP &amp; Undecidability</h1>
+<div class="prio"><b>M6 · Priority 1 — 2 weeks of lectures (W10, 12)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<p class="sub">Weeks 10, 12 · NP1–NP5 · NP membership, reductions, NP-completeness, Halting Problem · Practice questions: Q4, Q5, Q6, Q16, Q19, Q21, Q24, Q33, Q36, Q43, Q44, Q46</p>
+<h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — Decision problem, verifier / certificate, polynomial time, and what a reduction A → B means. Without these four, no NP statement can be judged.</div>
+<h2>1. Core concepts</h2><ul>
+<li><b>Reduction direction</b> — Hardness flows along the arrow: A → B means B is at least as hard as A. Membership flows backwards: if B ∈ NP then A ∈ NP.</li>
+<li><b>What NP is</b> — NP = decision problems + polynomial-time verifier. An optimisation problem is not itself in NP (Q4: Largest Independent Set).</li>
+<li><b>The NP-completeness test</b> — NP-hard + in NP. Transitivity: A → B → C gives A → C (Q44).</li>
+<li><b>P = NP conditional reasoning</b> — A verifier (Q ∈ NP) plus an exponential lower bound (Q ∉ NP… i.e. Q ∉ P) would prove P ≠ NP (Q19). A poly algorithm for B says nothing about A when the arrow points the other way (Q21).</li>
+<li><b>SAT → 3-SAT</b> — A clause with k literals needs k − 3 new variables (Q24: 6 → 3, 4 clauses). The construction preserves satisfiability, not logical equivalence.</li>
+<li><b>Bounded-degree clique is in P</b> — Clique size ≤ degree + 1 = constant, so enumerating per vertex takes constant time (Q33).</li>
+<li><b>Generalisation ⇒ NP-hard</b> — Set b = a(a − 1)/2 and a dense subgraph must be a clique — Clique is a special case of Dense Subgraph (Q43).</li>
+<li><b>Undecidability flows one way only</b> — A → Halting does not make A undecidable. Halting itself is undecidable (Q36).</li>
+<li><b>The word “known”</b> — “Known” means proven. Shortest path is in P, but “known not NP-hard” would need a proof of P ≠ NP (Q46).</li>
+</ul>
+<h2>2. Mini example</h2><div class="concept"><h3>Mini example — the Q6 pattern</h3><p>A is NP-complete, A → B in polynomial time, and B ∈ NP. Is B NP-complete? Yes: hardness flows A → B, so B is NP-hard; B ∈ NP was given; NP-hard + in NP = NP-complete. This is exactly the option missed in Q6.</p></div>
+<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<tr><td>Q4</td><td>Decision vs optimisation; verifier for the decision version; maximality is not verifiable in poly time.</td></tr>
+<tr><td>Q5</td><td>Definition of NP-hard (reduction from an NP-complete problem); hardness only, no membership transferred.</td></tr>
+<tr><td>Q6</td><td>NP-completeness test (NP-hard + in NP); transitivity; MST ∈ P.</td></tr>
+<tr><td>Q16</td><td>Composing a reduction with a verifier (membership flows backwards).</td></tr>
+<tr><td>Q19</td><td>NP membership + exponential lower bound ⇒ separation; hypothetical — no such proof exists in reality.</td></tr>
+<tr><td>Q21</td><td>Arrow direction; “a poly algorithm for B” says nothing about A.</td></tr>
+<tr><td>Q24</td><td>Clause splitting construction; equisatisfiability vs logical equivalence.</td></tr>
+<tr><td>Q33</td><td>Degree bound ⇒ clique-size bound; enumeration cost (constant per vertex); P vs NP-complete, conditional.</td></tr>
+<tr><td>Q36</td><td>Undecidability of Halting; undecidability flows along → only; a decidable problem can reduce to an undecidable one.</td></tr>
+<tr><td>Q43</td><td>Special case b = a(a−1)/2; generalisation direction (Clique ⊆ Dense Subgraph).</td></tr>
+<tr><td>Q44</td><td>Transitivity chain A → B → C; P ⊆ NP; NP-hard via an NP-complete reduction; unknown membership of C.</td></tr>
+<tr><td>Q46</td><td>Shortest-path algorithms (Dijkstra / Bellman–Ford); “an NP-hard problem in P ⇔ P = NP”.</td></tr>
+</table>
+<h2>Self-check (click to reveal)</h2>
+<details><summary>A is NP-complete, A → B in poly time, B ∈ NP. Is B NP-complete?</summary><p>Yes — B is NP-hard (hardness flows along the arrow) and B ∈ NP, so NP-complete.</p></details>
+<details><summary>If P = NP, is every NP problem in P?</summary><p>Yes, by definition: P = NP means every problem with a poly verifier also has a poly algorithm.</p></details>
+<details><summary>Does A → Halting prove A undecidable?</summary><p>No. Hardness flows to the target: Halting is at least as hard as A, which says nothing about A.</p></details>
+<hr><p class="sub">Built from the Fall 2026 CS 6515 practice cumulative final (Weeks 1–14). Personal study notes, not affiliated with Georgia Tech.</p>
+</body></html>
