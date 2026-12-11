@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M6 — 6. NP, Reductions, P vs NP &amp; Undecidability</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M6 — 6. NP, Reductions, P vs NP &amp; Undecidability</h1>
+<div class="prio"><b>M6 · 1순위 — 강의 2주 (W10, 12)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<p class="sub">Weeks 10, 12 · NP1–NP5 · Practice 문제: Q4, Q5, Q6, Q16, Q19, Q21, Q24, Q33, Q36, Q43, Q44, Q46</p>
+<h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: 판정 문제(decision problem), verifier / certificate, polynomial 시간, reduction의 정의(A → B가 무슨 뜻인지). 이 네 가지가 없으면 NP의 어떤 명제도 판정할 수 없다.</div>
+<h2>1. 핵심 개념</h2><ul>
+<li><b>Reduction 방향 (P0-1의 본진)</b>: SAT → A(poly) ⇒ A는 NP-hard (Q5). NP-complete 문제 A가 B(∈NP)로 reduce되면 B도 NP-complete — <b>Q6에서 빠뜨린 옵션</b>. Transitivity로 A → B → C (Q44)</li>
+<li><b>소속은 역방향</b>: A → B이고 B ∈ NP이면 A ∈ NP (Q16: &quot;2 only&quot;)</li>
+<li><b>NP의 정의</b>: NP는 판정(decision) 문제 + polynomial verifier. 최적화 문제는 NP에 속하지 않는다 (Q4: Largest Independent Set)</li>
+<li><b>P=NP 조건부 추론</b>: verifier 존재(Q ∈ NP) + 지수 하한(Q ∉ P) ⇒ P ≠ NP (Q19). 반대로 B의 poly 알고리즘이 P=NP를 함의하지 않는 경우 (Q21: 화살표가 C를 향한다)</li>
+<li><b>SAT → 3-SAT 구성</b>: k개 literal 절은 k−3개 새 변수 (Q24: 6개 → 3개, 절 4개)</li>
+<li><b>Bounded-degree clique는 P</b>: clique 크기 ≤ 차수+1 = 상수 → 정점당 상수 시간 열거 (Q33)</li>
+<li><b>일반화 ⇒ NP-hard</b>: b = a(a−1)/2로 두면 Dense Subgraph의 특수 경우가 Clique (Q43)</li>
+<li><b>Undecidability 역방향 오류</b>: A → Halting이어도 A가 undecidable일 필요는 없다. Halting 자체는 undecidable (Q36)</li>
+<li><b>&quot;Known&quot; 표현</b>: Q46 (최단 경로는 P이지만, NP-hard가 아니라고 &quot;알려졌다&quot;고 하려면 P≠NP 증명이 필요하다)</li>
+</ul>
+<h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — Q6 패턴</h3><p>A가 NP-complete이고, A → B가 다항식 시간 reduction이며, B ∈ NP이다. B는 NP-complete인가? 그렇다. 어려움은 A → B로 흐르므로 B는 NP-hard이고, B ∈ NP는 주어졌으므로 NP-hard + in NP = NP-complete이다. Q6에서 빠뜨린 옵션이 바로 이것이다.</p></div>
+<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<tr><td>Q4</td><td>판정 문제 vs 최적화 문제; decision version의 verifier; 최대성(maximality)은 다항식 시간에 검증 불가</td></tr>
+<tr><td>Q5</td><td>NP-hard의 정의 (NP-complete 문제로부터의 reduction); hardness만 전달되고 membership은 전달되지 않음</td></tr>
+<tr><td>Q6</td><td>NP-complete 판정법 (NP-hard + in NP); reduction의 transitivity; MST ∈ P</td></tr>
+<tr><td>Q16</td><td>Reduction과 verifier의 합성 (A의 instance를 B로 reduce한 뒤 B의 verifier 사용)</td></tr>
+<tr><td>Q19</td><td>NP 소속 + 지수 하한 ⇒ 클래스 분리; 단, 현실에서는 어떤 NP 문제에 대해서도 (2)가 증명된 바 없음 (가정법 문제)</td></tr>
+<tr><td>Q21</td><td>화살표 방향; &quot;B의 poly 알고리즘&quot;이 A에 대해 말해주는 것은 없음</td></tr>
+<tr><td>Q24</td><td>절 분할(clause splitting) 구성; equisatisfiability(만족 가능성 보존) vs 논리적 동치의 차이</td></tr>
+<tr><td>Q33</td><td>차수 상한 ⇒ clique 크기 상한; 열거 비용은 정점당 상수(상수가 천문학적으로 커도 상수); P vs NP-complete의 조건부 관계</td></tr>
+<tr><td>Q36</td><td>Halting의 undecidability; undecidability도 hardness처럼 화살표 방향으로만 흐른다</td></tr>
+<tr><td>Q43</td><td>특수 경우(special case) 잡기: b = a(a−1)/2; 일반화(generalisation) 방향</td></tr>
+<tr><td>Q44</td><td>Transitivity 연쇄 A → B → C; P ⊆ NP; NP-completeからの reduction ⇒ NP-hard</td></tr>
+<tr><td>Q46</td><td>최단 경로 알고리즘 (Dijkstra / Bellman–Ford); &quot;NP-hard인 P 문제 ⇔ P=NP&quot;</td></tr>
+</table>
+<h2>셀프체크 (클릭하면 답이 보인다)</h2>
+<details><summary>A가 NP-complete, A → B가 다항식 시간, B ∈ NP이다. B는 NP-complete인가?</summary><p>그렇다 — 어려움이 화살표 방향으로 흘러 B는 NP-hard이고, B ∈ NP이므로 NP-complete이다.</p></details>
+<details><summary>P = NP라면 모든 NP 문제는 P에 속하는가?</summary><p>그렇다, 정의상: P = NP는 poly verifier가 있는 모든 문제가 poly 알고리즘도 가진다는 뜻이다.</p></details>
+<details><summary>A → Halting이면 A가 undecidable이라는 뜻인가?</summary><p>아니다. 어려움은 목표 쪽으로 흐른다: Halting이 A보다 어렵다는 뜻일 뿐, A에 대해서는 아무것도 말해주지 않는다.</p></details>
+<hr><p class="sub">2026년 가을 CS 6515 practice cumulative final(Weeks 1–14)을 바탕으로 만든 개인 스터디 노트. Georgia Tech와 무관.</p>
+</body></html>
