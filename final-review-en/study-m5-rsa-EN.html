@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M5 — 5. Number Theory &amp; RSA</h1>
-<div class="prio"><b>M5 · Priority 7 — 1 week of lectures (W9)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<div class="prio"><b>M5 · Priority 7 — 1 week of lectures (W9)</b></div><p class="sub"><b>Full questions + answers.</b> The cumulative final closed on Dec 7, 2026. Answers are my own independent solutions, not a Canvas key — the practice quiz shows no key. Flag anything that disagrees with the course staff's key.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
 <p class="sub">Week 9 · RA1–RA2 · modular inverses, Fermat, RSA signing vs encryption · Practice questions: Q12, Q39, Q45, Q48</p>
 <h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — Modular arithmetic, gcd, prime vs composite, and the idea of a public / private key pair. To understand RSA&#x27;s “layers” you must first know the difference between encryption and signing.</div>
 <h2>1. Core concepts</h2><ul>
@@ -54,12 +55,51 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>RSA layer structure (the Q48 point)</b> — Public-key encryption = confidentiality; private-key encryption = signing (no confidentiality). Who can decrypt is decided by “who holds the key to the innermost layer” — only Bob, not Charlie or Eve. Put this on the first page of the sheet.</li>
 </ul>
 <h2>2. Mini example</h2><div class="concept"><h3>Mini example — signing is not encryption</h3><p>Alice encrypts a message with her private key. Anyone with her public key can decrypt it — so there is no confidentiality at all. What it does prove is authorship: only Alice holds her private key. That is signing, and it is the option missed in Q48.</p></div>
-<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<h2>3. Supplementary concepts per problem</h2><table class="plain"><tr><th>Q</th><th>Supplementary concept</th></tr>
 <tr><td>Q12</td><td>gcd and Bézout; composite modulus 15 = 3·5.</td></tr>
 <tr><td>Q39</td><td>Fermat&#x27;s little theorem conditions (prime modulus, base not a multiple); exponent reduction mod (p−1).</td></tr>
 <tr><td>Q45</td><td>Carmichael numbers; pseudoprime; the Fermat test is one-sided (a composite can pass, a prime never fails).</td></tr>
 <tr><td>Q48</td><td>RSA key roles; order of encryption layers (outermost undone first); signing vs encryption; who holds which private key.</td></tr>
 </table>
+<h2>4. Full problems (unabridged) + reasoning</h2>
+<div class="q"><div class="qhead"><h3>Q12</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> gcd and Bézout; composite modulus 15 = 3·5.</p>
+<p class="stem">Consider a x ≡ 1(mod 15).
+For which of the following values of a does x(the multiplicative inverse) exist?</p>
+<ol class="opts">
+<li class="correct yoursel">2<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">3</li>
+<li class="correct yoursel">4<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">5</li>
+<li class="">6</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>An inverse mod 15 exists iff gcd(a, 15) = 1. gcd(2,15)=gcd(4,15)=1; gcd(3,15)=3, gcd(5,15)=5, gcd(6,15)=3.</p></div>
+<div class="q"><div class="qhead"><h3>Q39</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Fermat&#x27;s little theorem conditions (prime modulus, base not a multiple); exponent reduction mod (p−1).</p>
+<p class="stem">Consider 9^{40} ≡ x (mod 41). What is the value of x? Express x as an integer between 0 and 40.</p>
+<p>Your answer (typed): <b>1</b> &nbsp;·&nbsp; Correct answer: <b>1</b> &nbsp;<span class="tag c">✓ Correct</span></p>
+<p class="why"><span class="lbl">Why</span><br>41 is prime and 9 is not a multiple of 41, so Fermat's little theorem gives 9⁴⁰ ≡ 1 (mod 41).</p></div>
+<div class="q"><div class="qhead"><h3>Q45</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Carmichael numbers; pseudoprime; the Fermat test is one-sided (a composite can pass, a prime never fails).</p>
+<p class="stem">Consider a number N, which passes Fermat&#x27;s test for primality (result: &quot;prime.&quot;)
+True or False: N is prime.</p>
+<ol class="opts">
+<li class="">True</li>
+<li class="correct yoursel">False<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Fermat's test has false positives — Carmichael numbers (e.g. 561) pass for every base coprime to N, and other pseudoprimes pass for a given base. Passing only says 'probably prime / not proven composite'.</p></div>
+<div class="q"><div class="qhead"><h3>Q48</h3><span class="badge partial">◐ Partial — one true option missed</span></div>
+<p class="supp"><b>Supplementary concept:</b> RSA key roles; order of encryption layers (outermost undone first); signing vs encryption; who holds which private key.</p>
+<p class="stem">Alice, Bob, and Charlie are sending each other messages and using RSA, and Eve is attempting to eavesdrop on their conversations. Alice, Bob, and Charlie have publicly published their public keys, and their private keys are secure and uncompromised.
+Alice encrypts a message using Bob&#x27;s public key, and then takes the result and encrypts it again using her private key. She sends this to Bob and Charlie. Eve is able to get a copy of the encrypted message.
+Which of the following statements are true? You may assume that Alice, Bob, and Charlie are using all other recommended security practices and a strong enough key to make brute force decryption infeasible.</p>
+<ol class="opts">
+<li class="correct yoursel">Bob can completely decrypt Alice&#x27;s message.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Charlie can completely decrypt Alice&#x27;s message.</li>
+<li class="">Eve can completely decrypt Alice&#x27;s message.</li>
+<li class="correct">Alice did not provide any meaningful confidentiality (protection from Eve&#x27;s interception) by encrypting her message with her private key.<span class="tag c">✓ Correct</span><span class="tag missed">Missed</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Bob can decrypt: undo the outer layer with Alice's public key, then the inner layer with his own private key. Charlie cannot — the inner layer needs Bob's private key. Eve cannot either (same reason). The missed option: encrypting with a private key is *signing* — anyone with the public key can undo it, so that layer adds no confidentiality against interception.</p></div>
 <h2>Self-check (click to reveal)</h2>
 <details><summary>What is the inverse of 4 modulo 15?</summary><p>4, since 4·4 = 16 ≡ 1 (mod 15).</p></details>
 <details><summary>What is 9⁴⁰ mod 41?</summary><p>1, by Fermat&#x27;s little theorem (41 is prime).</p></details>
