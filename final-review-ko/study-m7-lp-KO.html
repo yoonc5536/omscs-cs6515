@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M7 — 7. Linear Programming, Duality &amp; Approximation</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M7 — 7. Linear Programming, Duality &amp; Approximation</h1>
+<div class="prio"><b>M7 · 2순위 — 강의 3주 (W11–13)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<p class="sub">Weeks 11–13 · LP1–LP4 · Practice 문제: Q3, Q30, Q38, Q41, Q47</p>
+<h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: LP 표준형(max cᵀx s.t. Ax ≤ b, x ≥ 0), feasible region, 목적함수, dual을 구성하는 법. Dual 형태를 외우지 말고 표준형에서 유도하는 순서를 먼저 익힌다.</div>
+<h2>1. 핵심 개념</h2><ul>
+<li><b>Weak duality</b>: 모든 primal feasible x\*와 dual feasible y\*에 대해 cᵀx\* ≤ bᵀy\* (Q30). <b>Strong duality</b>: primal이 feasible하고 최적값이 유한하면 dual 최적값과 같다 (Q3)</li>
+<li><b>Dual 형태와 transpose 함정</b>: max{cᵀx : Ax ≤ b, x ≥ 0}의 dual은 min{bᵀy : Aᵀy ≥ c, y ≥ 0} — &quot;Ay ≥ c&quot;는 틀렸다 (Q30)</li>
+<li><b>Dual unbounded ⇒ primal infeasible</b> (Q38). Weak duality만으로는 최적성을 증명할 수 없다 — 4번 옵션의 함정 (Q38)</li>
+<li><b>LP ∈ P, ILP NP-hard</b>: ILP ∈ NP이므로 ILP → SAT, poly SAT solver가 있으면 ILP도 poly 시간 (Q47)</li>
+<li><b>Max-Exact-3-SAT 7/8-근사</b>: 무작위 할당이 절의 7/8을 기대값으로 만족 (Q47)</li>
+<li><b>LP 모델링</b>: 변수의 의미가 먼저다. α, β, γ가 &quot;패널 수&quot;면 수익은 150α + 100β + 50γ, 실리콘 사용량(20α+…)이나 패널 개수(10α+…)가 아니다 (Q41)</li>
+</ul>
+<h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — dual, 양쪽에서 확인</h3><p>Primal: max 3x₁ + 2x₂, s.t. x₁ + x₂ ≤ 5, x₁, x₂ ≥ 0. Dual: min 5y, s.t. y ≥ 3, y ≥ 2, y ≥ 0 → y = 3, 값 15. Primal 최적값: x₁ = 5, x₂ = 0 → 15. 같다 — strong duality대로다.</p></div>
+<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<tr><td>Q3</td><td>Feasibility + boundedness가 strong duality의 전제; weak duality는 부등식만 제공</td></tr>
+<tr><td>Q30</td><td>Dual feasible region; Aᵀ vs A (transpose/차원); weak duality가 primal의 상한이 됨</td></tr>
+<tr><td>Q38</td><td>Vertex/boundary 최적점; unbounded region + bounded objective 예시 (max −x, x≥0); weak duality ≠ 최적성 증명</td></tr>
+<tr><td>Q41</td><td>변수 의미 (semantics); 수익 vs 자원 vs 개수; 비례/스케일 가정</td></tr>
+<tr><td>Q47</td><td>Ellipsoid / interior-point (LP ∈ P); ILP 판정 문제의 NP-complete성; ILP → SAT; 무작위 7/8 + derandomisation, Håstad 최적성</td></tr>
+</table>
+<h2>셀프체크 (클릭하면 답이 보인다)</h2>
+<details><summary>max{cᵀx : Ax ≤ b, x ≥ 0}의 dual은?</summary><p>min{bᵀy : Aᵀy ≥ c, y ≥ 0}. Transpose에 주의: Aᵀy이지 Ay가 아니다.</p></details>
+<details><summary>Dual이 unbounded이다. Primal은?</summary><p>Primal은 infeasible이다 (weak duality: primal이 feasible하면 dual을 bound한다).</p></details>
+<details><summary>LP는 P에 속하는가?</summary><p>그렇다 — ellipsoid / interior-point 방법이 다항식 시간에 동작한다.</p></details>
+<hr><p class="sub">2026년 가을 CS 6515 practice cumulative final(Weeks 1–14)을 바탕으로 만든 개인 스터디 노트. Georgia Tech와 무관.</p>
+</body></html>
