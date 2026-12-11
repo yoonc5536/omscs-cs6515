@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M5 — 5. Number Theory &amp; RSA</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M5 — 5. Number Theory &amp; RSA</h1>
+<div class="prio"><b>M5 · 7순위 — 강의 1주 (W9)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<p class="sub">Week 9 · RA1–RA2 · Practice 문제: Q12, Q39, Q45, Q48</p>
+<h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: 모듈러 연산, gcd, 소수/합성수, 공개키/개인키의 개념. RSA의 &quot;층&quot;을 이해하려면 암호화와 서명의 차이부터 알아야 한다.</div>
+<h2>1. 핵심 개념</h2><ul>
+<li><b>역원 존재 조건</b>: gcd(a, m) = 1 (Q12: mod 15에서 2, 4만)</li>
+<li><b>Fermat&#x27;s little theorem</b>: 41은 소수 → 9⁴⁰ ≡ 1 (mod 41) (Q39)</li>
+<li><b>Fermat test의 false positive</b>: Carmichael 수(예: 561)는 통과한다. &quot;통과 = 소수&quot;가 아니다 (Q45)</li>
+<li><b>RSA 층 구조 (Q48 실수 포인트)</b>: 공개키로 암호화 = 기밀성, 개인키로 암호화 = 서명(기밀성 없음). 복호화 가능 여부는 &quot;안쪽 층을 풀 열쇠가 누구에게 있는가&quot;로 판정한다 — Bob만 가능, Charlie·Eve 불가. <b>이 개념을 M5 시트의 첫 장에 둔다.</b></li>
+</ul>
+<h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — 서명은 암호화가 아니다</h3><p>Alice가 개인키로 메시지를 암호화했다. 그녀의 공개키를 가진 사람은 누구나 복호화할 수 있다 — 기밀성은 전혀 없다. 대신 증명되는 것은 작성자다: 개인키는 Alice만 가지고 있다. 이것이 서명이고, Q48에서 빠뜨린 옵션이다.</p></div>
+<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<tr><td>Q12</td><td>gcd와 Bézout; 합성수 모듈러스 15=3·5</td></tr>
+<tr><td>Q39</td><td>Fermat&#x27;s little theorem의 조건 (소수 모듈러스, base가 배수가 아닐 것); 지수 mod (p−1) 축소</td></tr>
+<tr><td>Q45</td><td>Carmichael 수; pseudoprime; Fermat test는 one-sided (합성수는 통과할 수 있고, 소수는 절대 실패하지 않음)</td></tr>
+<tr><td>Q48</td><td>RSA 키 역할; 암호화 층의 순서 (바깥 층부터 푼다); 서명 vs 암호화; 누가 어떤 개인키를 가졌는지</td></tr>
+</table>
+<h2>셀프체크 (클릭하면 답이 보인다)</h2>
+<details><summary>mod 15에서 4의 역원은?</summary><p>4이다. 4·4 = 16 ≡ 1 (mod 15)이기 때문이다.</p></details>
+<details><summary>9⁴⁰ mod 41은?</summary><p>1이다. Fermat&#x27;s little theorem에 의해 (41은 소수).</p></details>
+<details><summary>Alice의 개인키로 암호화된 메시지를 누가 읽을 수 있는가?</summary><p>Alice의 공개키를 가진 사람은 누구나 — 그래서 기밀성은 없고, 이것은 서명이다.</p></details>
+<hr><p class="sub">2026년 가을 CS 6515 practice cumulative final(Weeks 1–14)을 바탕으로 만든 개인 스터디 노트. Georgia Tech와 무관.</p>
+</body></html>
