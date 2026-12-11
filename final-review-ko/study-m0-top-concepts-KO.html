@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M0 — 공통 핵심 개념 Top 8</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M0 — 공통 핵심 개념 Top 8</h1>
+<div class="prio"><b>M0 · 가장 먼저, 매일 복습</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<p class="sub">이 8개 개념은 여러 문제에 걸쳐 쓰인다 — 하나를 배우면 여러 문제가 같이 풀린다. 이 시트를 가장 먼저 공부한 뒤, 위 순서대로 카테고리 시트를 공부한다. Select-all 문제에서는 옵션을 하나씩 끝까지 확인하고 “이것도 참일 수 있는가?”를 물어볼 것 — 참인 옵션을 몇 개 찾고 멈추는 것이 대표적인 함정이다.</p>
+<div class="concept"><h3><span class="rank">P0-1</span> Reduction 방향 — 어려움은 → 로, 소속은 ← 로 흐른다</h3><p><b>정의:</b> A → B(다항식 시간 reduction)는 B가 A보다 어렵거나 같다는 뜻이다. B가 쉬우면 A도 쉽다(소속은 역방향: B ∈ NP ⇒ A ∈ NP, B ∈ P ⇒ A ∈ P). A가 어려우면 B도 어렵다(어려움은 순방향: A가 NP-hard ⇒ B도 NP-hard).</p><p><b>판정 테스트:</b> 판정 테스트: “B가 쉽다는 것을 안다. A에 대해 무엇을 아는가?” — A도 쉽다. “A가 어렵다는 것을 안다. B에 대해 무엇을 아는가?” — B도 어렵다. 화살표 하나로 다른 결론을 내면 함정이다.</p><p><b>함정:</b> 함정: B가 어려우니 A도 어렵다, B가 쉬우니 A도 쉽다고 결론짓는 것. 둘 다 화살표를 거꾸로 읽은 것이다. (Q21, Q36.)</p><p><b>관련 문제:</b> Q5, Q6, Q16, Q21, Q36, Q43, Q44, Q47</p></div>
+<div class="concept"><h3><span class="rank">P0-2</span> “Known / not known” + P = NP 조건부 추론</h3><p><b>정의:</b> “알려졌다”는 증명됐다는 뜻이다. P vs NP는 미해결이라서, 이를 해결하는 진술은 “알려진” 것이 될 수 없다. 참인 진술과 “참으로 알려진” 진술은 다르다 — practice 문제는 바로 그 구분을 묻는다.</p><p><b>판정 테스트:</b> 판정 테스트: “알려졌다”에 표시하기 전에 “이걸 증명하면 P vs NP가 해결되는가?”를 물어볼 것. 그렇다면 알려진 것이 아니다.</p><p><b>함정:</b> 함정: “최단 경로는 P에 속하니 NP-hard가 아닌 것으로 알려졌다.” 틀렸다 — 그러려면 P ≠ NP 증명이 필요하다 (Q46).</p><p><b>관련 문제:</b> Q4, Q17, Q19, Q21, Q33, Q44, Q46</p></div>
+<div class="concept"><h3><span class="rank">P0-3</span> P ⊆ NP — in P이면 in NP이다</h3><p><b>정의:</b> 다항식 시간 알고리즘은 그 자체가 다항식 시간 verifier이다(알고리즘을 돌려 출력을 확인하면 된다). 그래서 P에 속하는 문제는 모두 NP에 속한다 — 한 줄로 많은 옵션을 해결한다.</p><p><b>판정 테스트:</b> 판정 테스트: 옵션에 “X ∈ P”라고 나오면 즉시 “따라서 X ∈ NP”를 사실 목록에 추가할 것.</p><p><b>함정:</b> 함정: “in P”와 “in NP”를 무관한 것으로 보거나, NP-complete 문제가 P에 들어가도 아무 일도 없다고 생각하는 것 (Q6: NP-complete인 A가 MST로 reduce되면 P = NP).</p><p><b>관련 문제:</b> Q6, Q17, Q33, Q44, Q46, Q47</p></div>
+<div class="concept"><h3><span class="rank">P1-1</span> DFS pre/post 구간 + SCC condensation + topological order</h3><p><b>정의:</b> DFS에서 u가 v의 ancestor인 것은 v의 구간 [pre, post]이 u의 구간 안에 들어갈 때 그때만 성립한다. Back edge는 ancestor로 가는 간선이며, 그 양끝점은 directed cycle 위에 있다. SCC를 축소하면 DAG가 되고, acyclic digraph의 SCC는 전부 singleton이다.</p><p><b>판정 테스트:</b> 판정 테스트: 구간을 그려볼 것. 포함 관계 = ancestor, 겹치지만 포함되지 않음 = cross edge. 그림 하나로 Q31, Q34, source/sink 문제를 해결한다.</p><p><b>함정:</b> 함정: “tree edge이면 pre(u)+1 = pre(v)”(거짓 — 두 번째 자식), “back edge 하나 ⇒ cycle 하나”(거짓 — 여러 cycle이 공유할 수 있다).</p><p><b>관련 문제:</b> Q2, Q11, Q28, Q29, Q31, Q34, Q37</p></div>
+<div class="concept"><h3><span class="rank">P1-2</span> DP 테이블 설계 — 부분문제 → 점화식 → base → 반환값</h3><p><b>정의:</b> 모든 DP 풀이는 네 단계다: 부분문제 정의 → 점화식 → base case → 반환값. 테이블 크기를 정하는 것은 재귀 호출 횟수가 아니라 서로 다른 부분문제의 수이다.</p><p><b>판정 테스트:</b> 판정 테스트: DP 문제에서는 먼저 “T[…]의 인덱스가 무엇이고, 서로 다른 값이 몇 개인가?”를 물어볼 것.</p><p><b>함정:</b> 함정: 서로 다른 부분문제 대신 재귀 호출 횟수를 세는 것 (Q25: fib의 부분문제는 n+1개, 호출은 지수).</p><p><b>관련 문제:</b> Q13, Q20, Q22, Q25, Q27, Q35</p></div>
+<div class="concept"><h3><span class="rank">P1-3</span> 점화식 / Master Theorem + recurrence tree</h3><p><b>정의:</b> T(n) = aT(n/b) + f(n): f(n)과 n^(log_b a)를 비교한다. 작으면 Θ(n^log_b a), 같으면 Θ(n^log_b a · log n), 크면(regularity 조건 하에) Θ(f(n)). Recurrence tree를 그리면 레벨별 크기가 보인다: 레벨 k에는 크기 n/b^k인 부분문제가 a^k개 있다.</p><p><b>판정 테스트:</b> 판정 테스트: log_b a를 먼저 계산한 뒤 f의 차수와 비교할 것. a나 b만 보고 경우를 짐작하지 말 것.</p><p><b>함정:</b> 함정: Q10의 결합 작업은 2n이 아니라 2√n이다 — 점화식은 기억이 아니라 문제에서 읽을 것.</p><p><b>관련 문제:</b> Q1, Q10, Q26</p></div>
+<div class="concept"><h3><span class="rank">P1-4</span> 세기 공식 — m = n − |C|, cyclomatic number, clique ≤ 차수 + 1</h3><p><b>정의:</b> Forest: m = n − |C|. Cyclomatic number m − n + 1은 독립적인 cycle의 개수이다. 차수 d인 정점을 포함하는 clique는 최대 d + 1개의 정점을 가진다. Good pivot p는 |A &lt; p| ≤ 3n/4이고 |A &gt; p| ≤ 3n/4이다.</p><p><b>판정 테스트:</b> 판정 테스트: 개수를 묻는 문제에서는 경우 분석을 하기 전에 한 줄 공식으로 나오는지 먼저 확인할 것.</p><p><b>함정:</b> 함정: 공식의 전제를 잊은 것 (forest ⇒ acyclic, clique bound는 차수 상한이 필요하다).</p><p><b>관련 문제:</b> Q2, Q11, Q23, Q33, Q40, Q51</p></div>
+<div class="concept"><h3><span class="rank">P2-1</span> 입력 크기 기준 polynomial — log k vs k, pseudo-polynomial</h3><p><b>정의:</b> 이진으로 쓰인 정수 k는 log k 비트를 차지한다. 그래서 k 자체는 입력 크기에 대해 지수적이고, O(n·k)는 polynomial이 아니라 pseudo-polynomial이다. |E|^log₂k = k^log₂|E|도 log k에 대해 지수적이라 polynomial이 아니다.</p><p><b>판정 테스트:</b> 판정 테스트: 실행 시간에 k(또는 K, 어떤 값)가 보이면, polynomial 여부를 판단하기 전에 “k는 몇 비트인가?”를 물어볼 것.</p><p><b>함정:</b> 함정: Q14의 4번 옵션은 깨진 텍스트에서는 O(|E| log²k)처럼 보인다 — 실제로는 O(|E|^log₂k)이다. 지수는 텍스트 레이어가 아니라 MathML에서 읽을 것.</p><p><b>관련 문제:</b> Q13, Q14, Q32</p></div>
+<hr><p class="sub">2026년 가을 CS 6515 practice cumulative final(Weeks 1–14)을 바탕으로 만든 개인 스터디 노트. Georgia Tech와 무관.</p>
+</body></html>
