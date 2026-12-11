@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M3 — 3. Graphs: DFS, SCC, Topological Sort, MST &amp; Shortest Paths</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M3 — 3. Graphs: DFS, SCC, Topological Sort, MST &amp; Shortest Paths</h1>
+<div class="prio"><b>M3 · 6순위 — 강의 2주 (W5–6)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<p class="sub">Weeks 5–6 · DP3, GR1–GR3 · Practice 문제: Q2, Q11, Q23, Q28, Q29, Q31, Q34, Q35, Q37, Q40</p>
+<h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: 유향/무향 그래프, DFS 트리, SCC·DAG·topological order의 정의. 특히 &quot;SCC condensation은 DAG&quot;라는 사실이 이후 모든 명제의 출발점이다.</div>
+<h2>1. 핵심 개념</h2><ul>
+<li><b>SCC condensation은 DAG</b>: acyclic ⇒ SCC는 전부 singleton, \|C\| = \|V\| (Q2, Q11)</li>
+<li><b>Topological ordering</b>: 존재는 항상, 유일성은 Hamiltonian path와 동치 (Q37: ordering이 여러 개면 Hamiltonian path 없음). &quot;연결&quot;과 &quot;도달 가능&quot;은 다르다 (Q2 vs Q11)</li>
+<li><b>Source / sink 세기</b>: disconnected DAG는 component마다 source가 있어 source ≥ 2 (Q2); source가 하나면 모든 정점에 도달 가능 (Q28); sink도 대칭 (Q29)</li>
+<li><b>DFS pre/post 구간 포함 관계</b>: tree/forward/back/cross 간선 판정, back edge ⇔ ancestor (Q31). 단, tree edge라고 pre(u)+1 = pre(v)는 아니다 (두 번째 자식 반례)</li>
+<li><b>Back edge와 cycle</b>: 모든 directed cycle은 back edge를 포함한다. Back edge가 하나면 모든 cycle이 그 간선을 지나지만, cycle이 하나라는 뜻은 아니다 (Q34)</li>
+<li><b>MST와 cyclomatic number</b>: m − n + 1 = 6515(상수) → m = O(n) → spanning tree + 6515개 cycle 처리로 선형 시간 (Q23)</li>
+<li><b>Floyd–Warshall</b>: base case는 s=t일 때만 0, 점화식 D(i,s,t), 대각선으로 negative cycle 검출, O(\|V\|³) (Q35)</li>
+<li><b>Forest 공식</b>: m = n − \|C\|, 연결 + acyclic = tree, DFS O(n+m) = O(n) (Q40)</li>
+</ul>
+<h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — diamond DAG</h3><p>a→b, a→c, b→d, c→d. Topological order가 두 개: a, b, c, d와 a, c, b, d. 순서가 여러 개 ⇒ Hamiltonian path 없음. 그림 하나로 Q37의 옵션 1–3이 무너진다.</p></div>
+<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<tr><td>Q2</td><td>Weakly connected component; Hamiltonian path와 topo 순서 수의 관계; DAG의 간선 수 Θ(n²) 가능</td></tr>
+<tr><td>Q11</td><td>Condensation DAG; source 수와 sink 수의 독립성; diamond 반례</td></tr>
+<tr><td>Q23</td><td>Cyclomatic number m−n+1; spanning tree + non-tree 간선; cycle에서 최대 간선 교체</td></tr>
+<tr><td>Q28</td><td>Predecessor를 거슬러 올라가는 논증; source 유일성 ⇒ 도달 가능성</td></tr>
+<tr><td>Q29</td><td>Successor를 따라가는 논증 (Q28의 대칭)</td></tr>
+<tr><td>Q31</td><td>구간 포함 관계와 ancestor의 동치; tree edge의 pre 번호 반례 (두 번째 자식)</td></tr>
+<tr><td>Q34</td><td>모든 directed cycle은 back edge를 포함; 한 간선을 공유하는 여러 cycle; DFS 순서에 따른 분류의 변화</td></tr>
+<tr><td>Q35</td><td>D(0,s,t)의 base 값 (0/간선 가중치/∞); 대각선 D(v,v)&lt;0으로 negative cycle 검출; 테이블 크기 O(\</td></tr>
+<tr><td>Q37</td><td>Hamiltonian path ⇒ 유일한 topo 순서 (대우); diamond 반례</td></tr>
+<tr><td>Q40</td><td>Forest 공식 m = n − \</td></tr>
+</table>
+<h2>셀프체크 (클릭하면 답이 보인다)</h2>
+<details><summary>Acyclic digraph에서 SCC 하나당 정점은 몇 개인가?</summary><p>1개 — 모든 SCC가 singleton이라 |C| = |V|이다.</p></details>
+<details><summary>DAG에 topological order가 두 개 있다. Hamiltonian path가 있는가?</summary><p>없다 — Hamiltonian path가 있으면 topological order가 유일해진다.</p></details>
+<details><summary>Forest의 정점 n = 10, 컴포넌트 |C| = 3이다. 간선은 몇 개인가?</summary><p>m = n − |C| = 7이다.</p></details>
+<hr><p class="sub">2026년 가을 CS 6515 practice cumulative final(Weeks 1–14)을 바탕으로 만든 개인 스터디 노트. Georgia Tech와 무관.</p>
+</body></html>
