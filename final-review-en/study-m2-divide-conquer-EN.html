@@ -33,6 +33,7 @@ pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:1
 .concept h3{margin:0 0 4px;font-size:16px}
 .rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
 .supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+.keyline{font-size:14px;background:#fff8e6;border-left:3px solid #d9a441;padding:8px 10px;margin:8px 0}
 details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;font-weight:700}
 .prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
@@ -44,7 +45,7 @@ table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14
 h2{border-bottom:2px solid #eee;padding-bottom:4px}
 </style></head><body>
 <h1>M2 — 2. Divide &amp; Conquer, Recurrences, FFT &amp; Selection</h1>
-<div class="prio"><b>M2 · Priority 5 — 3 weeks of lectures (W3–4, 14)</b></div><p class="sub"><b>Public version.</b> The practice final questions themselves are protected course material and are not reproduced here — work through them in Canvas, then use these sheets to review the concepts they test. No question text, options, or answers from the practice exam appear on this page.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
+<div class="prio"><b>M2 · Priority 5 — 3 weeks of lectures (W3–4, 14)</b></div><p class="sub"><b>Full questions + answers.</b> The cumulative final closed on Dec 7, 2026. Answers are my own independent solutions, not a Canvas key — the practice quiz shows no key. Flag anything that disagrees with the course staff's key.</p><div class="nav"><b>Study order:</b> <a href="study-m0-top-concepts-EN.html">M0</a> · <a href="study-m6-np-EN.html">M6</a> · <a href="study-m7-lp-EN.html">M7</a> · <a href="study-m4-maxflow-EN.html">M4</a> · <a href="study-m1-dp-EN.html">M1</a> · <a href="study-m2-divide-conquer-EN.html">M2</a> · <a href="study-m3-graphs-EN.html">M3</a> · <a href="study-m5-rsa-EN.html">M5</a> · <a href="study-m8-asymptotic-EN.html">M8</a> · <a href="study-m9-drill-EN.html">M9</a> · <a href="study-m10-cheatsheet-EN.html">M10</a></div>
 <p class="sub">Weeks 3–4, 14 · DC1–DC5 · recurrences / Master Theorem, fast multiplication, FastSelect, FFT · Practice questions: Q1, Q7, Q8, Q9, Q10, Q15, Q18, Q26, Q50, Q51</p>
 <h2>0. Learn first — prerequisite</h2><div class="prereq"><b>Learn first — prerequisites</b> — How to read a recurrence, O-notation, and the Master Theorem&#x27;s preconditions (a ≥ 1, b &gt; 1, the shape of f(n)). The Master Theorem cannot be applied without them.</div>
 <h2>1. Core concepts</h2><ul>
@@ -57,7 +58,7 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <li><b>Median-of-medians</b> — Group sizes 5 and 7 are both linear, 3 is not (Q50). Good pivot: |A &lt; p| ≤ 3n/4 and |A &gt; p| ≤ 3n/4 (Q51: with n = 8, even the extremes pass, 6 ≤ 6).</li>
 </ul>
 <h2>2. Mini example</h2><div class="concept"><h3>Mini example — Master Theorem in one line</h3><p>T(n) = 2T(n/2) + O(n) (merge sort): log₂2 = 1 = degree of f → case 2 → O(n log n). T(n) = 3T(n/2) + O(n): log₂3 ≈ 1.58 &gt; 1 → case 1 → O(n^1.58).</p></div>
-<h2>3. Concepts tested by each practice question</h2><table class="plain"><tr><th>Q</th><th>Concept tested</th></tr>
+<h2>3. Supplementary concepts per problem</h2><table class="plain"><tr><th>Q</th><th>Supplementary concept</th></tr>
 <tr><td>Q1</td><td>Master Theorem cases; comparing O(n²) vs O(n log n).</td></tr>
 <tr><td>Q7</td><td>Counting sort; value range vs n; scope of the comparison-sort lower bound.</td></tr>
 <tr><td>Q8</td><td>Existence argument (the global max is a local max); binary-search invariant (the larger-neighbour side contains a local max).</td></tr>
@@ -69,6 +70,137 @@ h2{border-bottom:2px solid #eee;padding-bottom:4px}
 <tr><td>Q50</td><td>Median-of-medians guarantee calculation (groups of 7: at least 2n/7 below the median-of-medians, at most 5n/7 above).</td></tr>
 <tr><td>Q51</td><td>Counting |A&lt;p| and |A&gt;p| with duplicates; the 3n/4 threshold.</td></tr>
 </table>
+<h2>4. Full problems (unabridged) + reasoning</h2>
+<div class="q"><div class="qhead"><h3>Q1</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Master Theorem cases; comparing O(n²) vs O(n log n).</p>
+<p class="stem">Dario and Oliver are working independently on new Divide and Conquer algorithms to multiply two n-bit integers.
+Dario came up with an algorithm that splits the problem into four subproblems, each multiplying integers of size n/3 bits, and the conquering step takes him time O(n^2).
+Oliver splits the problem into two subproblems, each multiplying integers of size n/2 bits, and his conquering step takes linear time.
+Answer the following.
+A. The recurrence relation for the runtime of Dario&#x27;s algorithm is [dropdown — choices listed below].
+B. The runtime of Oliver&#x27;s algorithm is [dropdown — choices listed below].
+C. Which of the two algorithms is asymptotically faster? [dropdown — choices listed below].</p>
+<p class="subpart">A. The recurrence relation for the runtime of Dario&#x27;s algorithm is:</p><ol class="opts">
+<li class="correct yoursel">I. T(n)=4T(n/3)+O(n^2)<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">II. T(n)=3T(n/4)+O(n^2)</li>
+<li class="">III. T(n)=4T(n^2)+O(n/3)</li>
+<li class="">IV. T(n)=4T(n/2)+ 3T(n/2)</li>
+</ol>
+<p class="subpart">B. The runtime of Oliver&#x27;s algorithm is:</p><ol class="opts">
+<li class="">I. O(n)</li>
+<li class="correct yoursel">II. O(n log n)<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">III. O(n^2)</li>
+<li class="">IV. O(n^(log 2))</li>
+</ol>
+<p class="subpart">C. Which of the two algorithms is asymptotically faster?</p><ol class="opts">
+<li class="">Dario&#x27;s algorithm is asymptotically faster.</li>
+<li class="correct yoursel">Oliver&#x27;s algorithm is asymptotically faster.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Both algorithms have the same asymptotic runtime.</li>
+<li class="">It cannot be determined.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Dario: log₃4 ≈ 1.26 < 2, so the O(n²) combine step dominates ⇒ O(n²). Oliver: a=2, b=2, log₂2 = 1 = degree of f(n)=n ⇒ O(n log n). O(n log n) beats O(n²).</p></div>
+<div class="q"><div class="qhead"><h3>Q7</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Counting sort; value range vs n; scope of the comparison-sort lower bound.</p>
+<p class="stem">You are given a set S of n natural numbers, each less than 2024n.
+True or False: it is possible to sort S in time O(n).</p>
+<ol class="opts">
+<li class="correct yoursel">True<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">False</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Range is O(n) (values 0…2024n−1), so counting sort runs in O(n + range) = O(n). Comparison-sort lower bound Ω(n log n) does not apply — the bound on the values is the key.</p></div>
+<div class="q"><div class="qhead"><h3>Q8</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Existence argument (the global max is a local max); binary-search invariant (the larger-neighbour side contains a local max).</p>
+<p class="stem">Consider the problem of finding a local max.
+Given an integer array A of size n with distinct entries, we wish to find an element in the array larger than its neighboring entries. More precisely, we look for an entry A[i] such that A[i]&gt;A[i-1] and A[i]&gt;A[i+1]. Note that if i=1 or i=n we only compare to one adjacent entry.
+Skipping the correctness and analysis sections, a solution that would be considered correct and most efficient for this class would be:</p>
+<ol class="opts">
+<li class="">Modify Merge Sort such that during the merging step when an element is selected from the left subarray, we return that element, otherwise we return that no local max exists.</li>
+<li class="correct yoursel">Run a binary search type of argument: if the middle element satisfies A[m]&gt;A[m-1] and A[m]&gt;A[m+1], we return A[m], otherwise if A[m]&lt;A[m+1] we recurse to the right half of the array; else if A[m]&lt;A[m-1] we recurse to the left half of the array. The base case is when the length of the array is equal to 1, in which case we return the remaining element in the subproblem.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Linearly scan the array A. When looking at A[i], check for the local max condition and return A[i] if both inequalities are satisfied.</li>
+<li class="">Find the max entry of the array A, and return that value.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>A local max always exists (the global max is one). If A[m] is not a local max, the larger neighbour's side must contain one — that is the binary-search step. Linear scan is correct but O(n); the merge-sort options are nonsense.</p></div>
+<div class="q"><div class="qhead"><h3>Q9</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Degree of the product; number of points needed for interpolation; FFT power-of-2 requirement vs general DFT.</p>
+<p class="stem">Consider the polynomial f(x), defined as follows:
+f(x) = x^3 + 3 x + 2
+Alice wants to use FFT to help her to efficiently find (f(x))^2 - that is, the product of f(x) times itself. Which of the following are VALID roots of unity to use with FFT for this purpose?(select all correct answers.)</p>
+<ol class="opts">
+<li class="correct yoursel">8<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">6</li>
+<li class="">7</li>
+<li class="">27</li>
+<li class="correct yoursel">32<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>f² has degree 6, so we need N ≥ 7 points to interpolate. FFT (as taught) needs N a power of 2. 8 and 32 satisfy both; 6 is too small and 7, 27 are not powers of 2.</p></div>
+<div class="q"><div class="qhead"><h3>Q10</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Master Theorem with f(n) = √n (log₄5 &gt; 1/2); the log-factor case with f(n) = n².</p>
+<p class="stem">You are given two alternatives to solve a problem using a Divide and Conquer approach. Given an input of size n you
+1. Divide the input into 5 subproblems, each of size n / 4. Then you combine the subproblems with additional work 2 sqrt(n).
+2. Divide the problem into 9 subproblems, each of size n / 3. then you combine the subproblems with additional work n^2 + 1.
+Check ALL true statements.</p>
+<ol class="opts">
+<li class="correct yoursel">A recurring relation to compute the runtime of alternative 1 is T(n) = 5 T(n / 4) + O(sqrt(n)).<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">The runtime of alternative 2 satisfies T(n) = O(n^2 log (n))<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">Alternative 1 is fastest than alternative 2.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Alternative 2 is fastest than alternative 1.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Alt 1: T(n) = 5T(n/4) + O(√n) — the combine work is 2√n, not 2n. log₄5 ≈ 1.16 > 1/2, so T₁(n) = O(n^log₄5) ≈ O(n^1.16). Alt 2: log₃9 = 2 = degree of f ⇒ O(n² log n). Alt 1 wins.</p></div>
+<div class="q"><div class="qhead"><h3>Q15</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Index mapping for a decreasing array; kth element of two sorted arrays; distinctness is irrelevant.</p>
+<p class="stem">True or False: Finding the kth smallest element in the union of two sorted n-sized arrays can be O(log n) if one is in ascending order, and the other is in descending order.
+Select the most correct answer.</p>
+<ol class="opts">
+<li class="correct yoursel">True.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">False, we must first sort the descending array in O(n log n).</li>
+<li class="">False, we must first reverse the descending array in O(n).</li>
+<li class="">If both arrays hold distinct values, then true. Else, false.</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>No physical reversal is needed: index the descending array backwards (i ↦ n−1−i) in O(1) per access, then run the usual O(log n) two-sorted-arrays binary search. The 'must reverse in O(n)' distractor assumes you must materialise the reversed array — you don't.</p></div>
+<div class="q"><div class="qhead"><h3>Q18</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Merge-step counting invariant; why counting position mismatches fails; O(n log n).</p>
+<p class="stem">Consider the classic problem, counting inversions.
+Given an integer array A of size n, find the inversion count in the array. Two array elements A[i] and A[j] form an inversion if A[i] &gt; A[j] and i &lt; j. A sorted ascending array has 0 inversions. A sorted descending array has n(n-1)/2 inversions.
+Skipping the correctness and analysis sections, a solution that would be considered correct and efficient for this class would be:</p>
+<ol class="opts">
+<li class="correct yoursel">Modify Merge Sort such that during the merge step, when an element is selected from the right subarray, add to a count the number of elements remaining in the left subarray. Return this count along with the sorted array. Run Merge Sort on A and return the count.<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">Run Merge Sort on array A to get back array B. Count how many A[i] != B[i] where 1 &lt;= i &lt;= n. Return this count.</li>
+<li class="">Modify Fast Select to return the index of the kth smallest element. For each k such that 1 &lt;= k &lt;= n, use Fast Select to find the index of the kth element in A as i. Sum up max(0, i-k) where 1 &lt;= k &lt;= n. Return this sum.</li>
+<li class="">Modify Binary Search to return the index of the leftmost matching value. Merge sort the array A to get back array B. For each element B[k] where 1 &lt;= k &lt;=n, use Binary Search to find B[k] in A as i. Sum up max(0, i-k) where 1 &lt;= k &lt;= n. Return this sum.</li>
+<li class="">Use Dynamic Programming: Let T(i) = The number of inversions in A[1...i] T(0) = 0 T(i) = T(i-1) + |{A[i] &lt; A[j]: 1 &lt;= j &lt;= i-1}| where 1 &lt;= i &lt;= n We return T(n)</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>An element taken from the right forms an inversion with every element still left in the left subarray (they are larger and came earlier). Counting position mismatches after sorting, or the Fast Select / DP options, do not count inversions.</p></div>
+<div class="q"><div class="qhead"><h3>Q26</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Recurrence-tree level definition (k = 0 is the root); level-k size n/3^k, count 2^k.</p>
+<p class="stem">We have a Divide &amp; Conquer algorithm which is described by the recurrence T(n) = 2 T(n / 3) + O(n). The original input is the k = 0 level of recurrence. Assuming a sufficiently large input, what is the size of each subproblem at the k = 2 level of recurrence?</p>
+<p class="note">Note on the source: the saved Canvas page shows a broken MathJax fragment (“Error parsing MathML…”) where the k = 2 level is stated; the error text was removed and the question reads as above — the intended wording is unambiguous from the options.</p>
+<ol class="opts">
+<li class="">n/4</li>
+<li class="">n/2</li>
+<li class="">n/3</li>
+<li class="correct yoursel">n/9<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">None of these answers</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Each level divides by 3: level 1 is n/3, level 2 is n/3² = n/9. (There are 2² = 4 subproblems at that level, but the question asks their size.)</p></div>
+<div class="q"><div class="qhead"><h3>Q50</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Median-of-medians guarantee calculation (groups of 7: at least 2n/7 below the median-of-medians, at most 5n/7 above).</p>
+<p class="stem">You are implementing the Fast Select Algorithm (a.k.a. median of medians). To find the set of medians, your code splits the input into groups of size 7, instead of 5.
+True or False: Your algorithm still runs in linear time.</p>
+<ol class="opts">
+<li class="correct yoursel">True<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="">False</li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>Group size 7 also works: the recurrence is T(n) ≤ T(n/7) + T(5n/7) + O(n), and n/7 + 5n/7 < n, so it is still O(n). (Group size 3 fails; 5 and 7 both work.)</p></div>
+<div class="q"><div class="qhead"><h3>Q51</h3><span class="badge ok">✓ Correct</span></div>
+<p class="supp"><b>Supplementary concept:</b> Counting |A&lt;p| and |A&gt;p| with duplicates; the 3n/4 threshold.</p>
+<p class="stem">Recall that a pivot p is called good if |A &lt; p| ≤ 3n/4 and |A &gt; p| ≤ 3n/4, where |A| = n. For A = {0, 2, 1, 1, 2, 5, 0, 5}, which of the following are good pivots? Check ALL that apply.</p>
+<ol class="opts">
+<li class="correct yoursel">0<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">2<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">1<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+<li class="correct yoursel">5<span class="tag c">✓ Correct</span><span class="tag y">★ Your answer</span></li>
+</ol>
+<p class="why"><span class="lbl">Why</span><br>n = 8, so 3n/4 = 6. p=0: (0, 6) ✓ · p=1: (2, 4) ✓ · p=2: (4, 2) ✓ · p=5: (6, 0) ✓. Every value passes — including the extremes, because 6 ≤ 6.</p></div>
 <h2>Self-check (click to reveal)</h2>
 <details><summary>T(n) = 4T(n/2) + O(n). Which Master case?</summary><p>Case 1: log₂4 = 2 &gt; 1, so T(n) = Θ(n²).</p></details>
 <details><summary>FFT: the product has degree 4. How many points, at least?</summary><p>5 points for interpolation — and N must be a power of 2, so 8.</p></details>
