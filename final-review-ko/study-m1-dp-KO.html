@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M1 — 1. Dynamic Programming (DP)</title><style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;max-width:1180px;margin:0 auto;padding:28px 22px;color:#1a1a1a;line-height:1.55}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 6px;padding-top:14px;border-top:2px solid #ddd}
+h3{font-size:15px;margin:0 0 4px} .sub{color:#555;margin:0 0 14px}
+.catmeta{color:#555;font-size:13.5px;margin:0 0 12px}
+.score{font-size:17px;background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:16px 0}
+.warn{font-size:15px;background:#fff4e0;border:1px solid #e8c87a;border-radius:8px;padding:12px 16px;margin:16px 0}
+.q{border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ok{background:#dff0d8;color:#2e6b2e}.partial{background:#fde8c8;color:#8a5a00}
+.stem{margin:6px 0 8px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:5px 9px;font-size:14px;text-align:left;vertical-align:top}
+th{background:#f4f4f4} .lbl{color:#666;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.why{margin:8px 0 0} .yours{color:#333}
+a{color:#1a5fb4} code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+.toc a{display:block;padding:2px 0}
+@media print{.q{break-inside:avoid}}
+
+.stem{white-space:pre-wrap;margin:6px 0 10px}
+.opts{list-style:none;margin:6px 0;padding:0}
+.opts li{border:1px solid #e3e3e3;border-radius:6px;padding:7px 10px;margin:5px 0;font-size:14.5px}
+.opts li.correct{background:#eef6ee;border-color:#b7d8b7}
+.opts li.yoursel{outline:2px solid #2e6b2e;outline-offset:-2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.tag.c{background:#2e6b2e;color:#fff}.tag.y{background:#fff;border:1px solid #2e6b2e;color:#2e6b2e}
+.tag.missed{background:#b45309;color:#fff}
+.subpart{font-weight:700;margin:12px 0 2px}
+.note{font-size:13.5px;color:#555;background:#f7f7f7;border-left:3px solid #ccc;padding:8px 10px;margin:8px 0}
+pre.code{background:#f6f6f6;border:1px solid #e3e3e3;border-radius:6px;padding:10px 12px;font-size:14px;overflow-x:auto}
+
+.concept{border:1px solid #dfe8df;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fbfdfb}
+.concept h3{margin:0 0 4px;font-size:16px}
+.rank{display:inline-block;background:#1f4e79;color:#fff;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700}
+.supp{font-size:13.5px;background:#eef4ff;border-left:3px solid #4a7ebb;padding:7px 10px;margin:8px 0}
+details{border:1px solid #e3e3e3;border-radius:6px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700}
+.prio{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:10px 14px;font-size:14.5px}
+table.plain{border-collapse:collapse;margin:8px 0}
+table.plain td,table.plain th{border:1px solid #ddd;padding:6px 9px;font-size:14px;text-align:left;vertical-align:top}
+.prereq{background:#eef6ee;border:1px solid #b7d8b7;border-radius:8px;padding:12px 16px;margin:10px 0}
+.nav{font-size:14px;background:#f7f7f7;border-radius:8px;padding:10px 14px;margin:14px 0}
+.nav a{margin-right:12px}
+h2{border-bottom:2px solid #eee;padding-bottom:4px}
+</style></head><body>
+<h1>M1 — 1. Dynamic Programming (DP)</h1>
+<div class="prio"><b>M1 · 4순위 — 강의 3주 (W1–2, 5)</b></div><p class="sub"><b>공개 버전.</b> Practice final 문제 자체는 보호 대상 코스 자료라 여기에 싣지 않았다 — 문제는 Canvas에서 풀고, 이 시트로 해당 개념을 복습할 것. 이 페이지에는 practice 문제의 지문·선택지·정답이 일절 없다.</p><div class="nav"><b>학습 순서:</b> <a href="study-m0-top-concepts-KO.html">M0</a> · <a href="study-m6-np-KO.html">M6</a> · <a href="study-m7-lp-KO.html">M7</a> · <a href="study-m4-maxflow-KO.html">M4</a> · <a href="study-m1-dp-KO.html">M1</a> · <a href="study-m2-divide-conquer-KO.html">M2</a> · <a href="study-m3-graphs-KO.html">M3</a> · <a href="study-m5-rsa-KO.html">M5</a> · <a href="study-m8-asymptotic-KO.html">M8</a> · <a href="study-m9-drill-KO.html">M9</a> · <a href="study-m10-cheatsheet-KO.html">M10</a></div>
+<p class="sub">Weeks 1–2, 5 · DP1–DP3 · Practice 문제: Q13, Q17, Q20, Q22, Q25, Q27, Q49</p>
+<h2>0. 먼저 배울 기초 개념</h2><div class="prereq"><b>먼저 배울 기초 개념</b>: 재귀 + 메모이제이션(memoisation), 부분문제(subproblem) 정의, 점화식 읽는 법. &quot;테이블을 채운다&quot;는 말의 뜻이 여기서 정해진다.</div>
+<h2>1. 핵심 개념</h2><ul>
+<li><b>부분문제 개수</b>: 서로 다른 부분문제 수 vs 재귀 호출 횟수 (Q20: rooted subtree는 정점당 1개 → O(n); Q22: (i, j) 쌍 → O(N²); Q25: fib는 서로 다른 부분문제 n+1개, 호출은 지수)</li>
+<li><b>테이블 설계 4단계</b>: 부분문제 정의 → 점화식 → base case → 반환값 (Q13: O(nK) 테이블; Q27: unbounded knapsack 점화식 III, 반환값 T[K], T는 non-decreasing)</li>
+<li><b>0/1 vs unbounded 구분</b>: 같은 knapsack이라도 점화식이 달라진다 (Q13 vs Q27)</li>
+<li><b>Pseudo-polynomial</b>: O(nK)는 K에 대한 polynomial이 아니라 입력 크기 기준 pseudo-polynomial (Q13) — §1 P2-1과 연결</li>
+<li><b>in P ⇒ in NP</b>: edit distance는 DP로 P에 속하므로 NP에도 속한다 (Q17); Chain Matrix Multiplication은 이미 P라서 새 polynomial 알고리즘이 P=NP에 대해 말해주는 것이 없다 (Q49)</li>
+</ul>
+<h2>2. 미니 예제</h2><div class="concept"><h3>미니 예제 — fib, 그리고 0/1 vs unbounded</h3><p>fib(5): 서로 다른 부분문제는 fib(0)…fib(5) — 6개. 재귀 트리의 호출은 훨씬 많다. Knapsack: 0/1은 T[i−1][k−wᵢ](각 물건 한 번), unbounded는 T[k−wᵢ](재사용 가능). 인덱스 하나 차이지만 전혀 다른 문제다.</p></div>
+<h2>3. 문제별 보강 개념 (문제 지문 없음)</h2><table class="plain"><tr><th>문제</th><th>보강 개념</th></tr>
+<tr><td>Q13</td><td>Subset-sum DP 테이블 인덱싱 (i, k); 0/1 선택의 점화식; K의 이진 인코딩과 pseudo-polynomial</td></tr>
+<tr><td>Q17</td><td>Edit distance DP (테이블 \</td></tr>
+<tr><td>Q20</td><td>Rooted subtree 정의; 루트 선택으로 부분문제 세기; tree DP vs subset DP</td></tr>
+<tr><td>Q22</td><td>쌍 세기 (i≤j); 테이블 채우는 순서 (길이 증가 순); 항목 수 O(N²) vs 전체 시간 O(N³)의 구분</td></tr>
+<tr><td>Q25</td><td>서로 다른 부분문제 vs 재귀 트리 노드; 메모이제이션의 효과; φⁿ 증가</td></tr>
+<tr><td>Q27</td><td>Unbounded 재사용의 점화식 (T[k−wᵢ], T[i−1][k−wᵢ]가 아님); 값이 음이 아니므로 단조성; 반환값 선택</td></tr>
+<tr><td>Q49</td><td>이미 P에 속하는 문제; polynomial 알고리즘 ≠ NP-complete; &quot;새 알고리즘&quot;이 복잡도 클래스를 바꾸지 않음</td></tr>
+</table>
+<h2>셀프체크 (클릭하면 답이 보인다)</h2>
+<details><summary>fib(5): 서로 다른 부분문제는 몇 개인가?</summary><p>6개 — fib(0)부터 fib(5)까지. 재귀 트리의 호출은 훨씬 많다.</p></details>
+<details><summary>Unbounded knapsack: T[k−wᵢ]인가, T[i−1][k−wᵢ]인가?</summary><p>T[k−wᵢ]이다 — 물건을 고른 뒤 다시 고를 수 있다.</p></details>
+<details><summary>O(nK) knapsack 알고리즘은 입력 크기 기준 polynomial인가?</summary><p>아니다 — pseudo-polynomial이다. K는 이진으로 쓰인다(log K 비트).</p></details>
+<hr><p class="sub">2026년 가을 CS 6515 practice cumulative final(Weeks 1–14)을 바탕으로 만든 개인 스터디 노트. Georgia Tech와 무관.</p>
+</body></html>
